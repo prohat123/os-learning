@@ -9,177 +9,175 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#2563EB; --sky:#38BDF8; --violet:#8B5CF6; --yellow:#FACC15;
-  --white:#fff; --bg:#EEF7FF; --ink:#1E2A4A; --muted:#5B6B8C;
-  --ok:#16A34A; --bad:#EF4444;
-  --shadow:0 10px 30px rgba(37,99,235,.12);
-  --r:22px;
+  --blue:#5B8DEF; --lblue:#EAF3FF; --sky:#A8D8FF; --lav:#B9A5F5; --purple:#8E79D6;
+  --cream:#FFF8E9; --yellow:#FFE29A; --bg:#F5F8FF; --ink:#263653; --muted:#5C6B8A;
+  --ok:#2E9E6B; --bad:#D9534F;
+  --clay:9px 11px 22px rgba(91,141,239,.20),-7px -7px 16px rgba(255,255,255,.95),inset 3px 3px 8px rgba(255,255,255,.9),inset -4px -5px 10px rgba(91,141,239,.10);
+  --well:inset 5px 6px 12px rgba(91,141,239,.18),inset -5px -5px 10px rgba(255,255,255,.95);
+  --r:28px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Sarabun',sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--bg) radial-gradient(#cfe3fa 1.4px,transparent 1.5px) 0 0/26px 26px}
-h1,h2,h3,h4,.pf{font-family:'Prompt','Sarabun',sans-serif,sans-serif;line-height:1.3;margin:0}
+body{margin:0;font-family:'Sarabun',sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--bg)}
+h1,h2,h3,h4,.pf{font-family:'Prompt','Sarabun',sans-serif;line-height:1.3;margin:0;font-weight:700}
 p{margin:0 0 .6em}
-button{font-family:inherit;font-size:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+button{font-family:inherit;font-size:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+svg{display:block}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(37,99,235,.1)}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,248,255,.9);backdrop-filter:blur(10px)}
 .top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
-.top b{font-family:'Prompt','Sarabun',sans-serif;font-size:16px;color:var(--blue);white-space:nowrap}
-.bar{flex:1;height:12px;background:#DCEBFA;border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--violet));border-radius:99px;transition:width .6s}
-.top span{font-size:15px;color:var(--muted);white-space:nowrap}
+.top b{display:flex;align-items:center;gap:8px;font-family:'Prompt','Sarabun',sans-serif;font-size:17px;color:var(--ink);white-space:nowrap}
+.bar{flex:1;height:16px;background:var(--lblue);border-radius:99px;box-shadow:var(--well);overflow:hidden;padding:3px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(180deg,#8FB3F7,var(--blue));border-radius:99px;transition:width .7s cubic-bezier(.3,1.3,.5,1);box-shadow:inset 0 2px 3px rgba(255,255,255,.6)}
+.top span{font-size:14px;color:var(--muted);white-space:nowrap}
 
-/* hero */
-.hero{background:linear-gradient(160deg,#DDEEFF 0%,#EDE9FE 100%);padding:40px 0 56px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.hero h1{font-size:clamp(23px,4.4vw,44px);color:var(--blue);font-weight:700;text-shadow:0 3px 0 #fff}
+.hero{padding:34px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(26px,4.2vw,46px);color:var(--ink)}
 .hero h1 span{white-space:nowrap}
-.hero .sub{font-size:21px;margin:14px 0 22px;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.chip{background:#fff;border-radius:99px;padding:6px 16px;box-shadow:var(--shadow);font-weight:700;font-size:16px}
-.btn{border:0;border-radius:99px;padding:14px 32px;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:19px;background:var(--yellow);color:#3B2F00;box-shadow:0 6px 0 #CA9F00;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #CA9F00}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #CA9F00}
-.btn.alt{background:var(--blue);color:#fff;box-shadow:0 6px 0 #1B47B0}
-.btn.alt:hover{box-shadow:0 8px 0 #1B47B0}.btn.alt:active{box-shadow:0 2px 0 #1B47B0}
-.btn.ghost{background:#fff;color:var(--blue);box-shadow:0 6px 0 #C9DAF5}
+.hero h1 .acc{color:var(--blue)}
+.hero .sub{font-size:19px;margin:14px 0 20px;color:var(--muted);max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.chip{display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:4px 16px 4px 8px;box-shadow:var(--clay);font-weight:700;font-size:15px}
+.btn{border:0;border-radius:99px;padding:14px 34px;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:18px;background:var(--yellow);color:var(--ink);
+  box-shadow:0 12px 22px rgba(240,196,94,.45),inset 0 5px 7px rgba(255,255,255,.7),inset 0 -7px 10px rgba(214,160,40,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(2px);box-shadow:0 4px 8px rgba(240,196,94,.4),inset 0 4px 8px rgba(214,160,40,.4)}
+.btn.alt{background:var(--blue);color:#fff;box-shadow:0 12px 22px rgba(91,141,239,.4),inset 0 5px 7px rgba(255,255,255,.45),inset 0 -7px 10px rgba(40,70,160,.35)}
+.btn.alt:active{box-shadow:0 4px 8px rgba(91,141,239,.4),inset 0 4px 8px rgba(40,70,160,.45)}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:var(--clay)}
 .btn:disabled{opacity:.4;pointer-events:none}
-.hero-art{position:relative;text-align:center}
-.float{animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px)}}
-.bubble{position:absolute;top:0;right:4%;background:#fff;border-radius:18px;padding:8px 14px;font-weight:700;font-size:16px;box-shadow:var(--shadow)}
-.bubble:after{content:"";position:absolute;bottom:-10px;left:24px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
 
-/* sections */
-section{padding:48px 0}
-.sec-h{text-align:center;margin-bottom:28px}
-.sec-h h2{font-size:clamp(26px,4vw,36px);color:var(--blue)}
+.scene{position:relative;width:min(100%,460px);aspect-ratio:1/.92;margin:0 auto}
+.scene .blob{position:absolute;inset:6% 4% 2% 4%;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:var(--lblue);box-shadow:var(--well)}
+.scene .it{position:absolute}
+.it{position:absolute}
+.fl{animation:float 4.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+
+section{padding:44px 0}
+.sec-h{text-align:center;margin-bottom:26px}
+.sec-h h2{font-size:clamp(28px,4vw,36px)}
 .sec-h p{color:var(--muted)}
-.card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--clay)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 
-/* plan */
-.intro{display:flex;gap:16px;align-items:center;background:#FFF9DB;border:2px dashed var(--yellow);border-radius:var(--r);padding:18px 22px;margin-bottom:22px;flex-wrap:wrap}
-.intro .pf{font-weight:600}
-.poll{display:flex;gap:8px;flex-wrap:wrap}
-.poll button{background:#fff;border:2px solid var(--yellow);border-radius:99px;padding:4px 14px;font-weight:700}
-.poll button:hover{background:var(--yellow)}
-#pollOut{width:100%;font-weight:700;color:var(--violet)}
-.lcard{position:relative;border:0;text-align:left;background:#fff;border-radius:var(--r);padding:0;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
-.lcard:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 16px 36px rgba(37,99,235,.2)}
-.lcard .pic{height:132px;display:grid;place-items:center}
+.intro{display:flex;gap:16px;align-items:center;background:var(--cream);border-radius:var(--r);padding:18px 24px;margin-bottom:26px;flex-wrap:wrap;box-shadow:var(--clay)}
+.intro .pf{font-weight:600;font-size:20px}
+.poll{display:flex;gap:10px;flex-wrap:wrap}
+.poll button{background:#fff;border:0;border-radius:99px;padding:6px 18px;font-weight:700;box-shadow:var(--clay);transition:transform .25s}
+.poll button:hover{transform:translateY(-3px)}.poll button:active{transform:translateY(1px)}
+#pollOut{width:100%;font-weight:700;color:var(--purple)}
+
+.lcard{position:relative;border:0;text-align:left;background:#fff;border-radius:var(--r);padding:0;box-shadow:var(--clay);overflow:hidden;transition:transform .28s,box-shadow .28s}
+.lcard:hover{transform:translateY(-6px)}
+.lcard:active{transform:translateY(-1px)}
+.lcard .pic{height:136px;display:grid;place-items:center;background:var(--lblue)}
+.lcard:nth-child(3n+2) .pic{background:#F1ECFF}.lcard:nth-child(3n) .pic{background:var(--cream)}
+.lcard .pic svg{transition:transform .28s}.lcard:hover .pic svg{transform:scale(1.08) rotate(-3deg)}
 .lcard .tx{padding:14px 18px 18px}
-.lcard .no{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--blue);font-family:'Prompt','Sarabun',sans-serif;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.lcard h3{font-size:18px;margin-bottom:4px;color:var(--ink)}
-.lcard .min{font-size:15px;color:var(--muted)}
-.lcard .tick{position:absolute;top:10px;right:10px;background:var(--ok);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;display:none}
+.lcard .no{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--ink);font-family:'Prompt','Sarabun',sans-serif;font-weight:700;display:grid;place-items:center;box-shadow:0 4px 8px rgba(240,196,94,.5),inset 0 2px 3px #fff}
+.lcard h3{font-size:19px;margin-bottom:4px}
+.lcard .min{font-size:14px;color:var(--muted)}
+.lcard .tick{position:absolute;top:12px;right:12px;background:var(--ok);color:#fff;border-radius:99px;padding:0 12px;font-size:13px;font-weight:700;display:none}
 .lcard.done .tick{display:block}
-.time{margin-top:26px;text-align:center;color:var(--muted);font-size:16px}
+.time{margin-top:26px;text-align:center;color:var(--muted);font-size:14px}
 
-/* lesson */
-#lesson{display:none;background:#fff;padding:36px 0 56px;border-top:6px solid var(--sky)}
-.lhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
-.lhead .num{background:var(--violet);color:#fff;font-family:'Prompt','Sarabun',sans-serif;font-weight:700;border-radius:14px;padding:2px 14px}
-.lhead h2{font-size:clamp(24px,4vw,34px);color:var(--blue)}
-.lhead .min{margin-left:auto;background:#FFF3B0;border-radius:99px;padding:2px 14px;font-weight:700;font-size:16px}
-.tip{display:flex;gap:14px;align-items:center;background:#F3EEFF;border-radius:var(--r);padding:12px 18px;margin:16px 0 22px}
+#lesson{display:none;padding:30px 0 56px}
+.banner{position:relative;border-radius:34px;padding:22px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:var(--clay);background:var(--lblue)}
+.banner.v1{background:#F1ECFF}.banner.v2{background:var(--cream)}
+.banner .bi{flex:none}
+.banner .num{background:var(--yellow);color:var(--ink);font-family:'Prompt','Sarabun',sans-serif;font-weight:700;border-radius:99px;padding:0 14px;display:inline-block;margin-bottom:6px;font-size:14px;box-shadow:inset 0 2px 3px #fff,0 4px 8px rgba(240,196,94,.5)}
+.banner h2{font-size:clamp(24px,3.6vw,34px)}
+.banner .min{background:#fff;border-radius:99px;padding:0 14px;font-weight:700;font-size:14px;margin-top:8px;display:inline-block;box-shadow:var(--clay)}
+.banner .bx{margin-left:auto;position:relative;width:300px;height:170px;flex:none}
+.banner .bx .it{position:absolute}
+.tip{display:flex;gap:14px;align-items:center;background:#fff;border-radius:var(--r);padding:12px 20px 12px 12px;margin:22px 0 14px;box-shadow:var(--clay)}
 .tip svg{flex:none}
-.block{margin:26px 0}
-.block h3{font-size:22px;margin-bottom:10px;color:var(--ink)}
-.mini{background:var(--bg);border-radius:18px;padding:18px;transition:transform .2s}
+.kw{background:var(--cream);border-radius:22px;padding:12px 20px;box-shadow:var(--well);margin-bottom:8px}
+.kw b{font-family:'Prompt','Sarabun',sans-serif;color:var(--purple)}
+.block{margin:34px 0}
+.block h3{font-size:24px;margin-bottom:12px}
+.mini{background:var(--lblue);border-radius:24px;padding:18px;box-shadow:var(--clay);transition:transform .28s}
 .mini:hover{transform:translateY(-4px)}
-.mini .em{font-size:38px;line-height:1.2}
-.mini h4{font-size:18px;margin:4px 0}
+.mini .ico{margin-bottom:6px}
+.mini h4{font-size:20px;margin:4px 0 4px;font-weight:600}
 .mini p{margin:0;font-size:16px}
-pre{margin:8px 0 0;background:#1E2A4A;color:#E0F2FE;border-radius:14px;padding:12px 14px;font-size:15px;overflow-x:auto;line-height:1.5}
+pre{margin:10px 0 0;background:var(--ink);color:#DDEBFF;border-radius:16px;padding:10px 14px;font-size:15px;overflow-x:auto;line-height:1.5;box-shadow:inset 3px 4px 8px rgba(0,0,0,.35),inset -2px -2px 6px rgba(255,255,255,.08)}
 .k{color:var(--yellow)}
-.ladder{display:grid;grid-template-columns:repeat(3,1fr);border-radius:18px;overflow:hidden;text-align:center;font-weight:700}
-.ladder div{padding:14px 8px;font-size:16px}
-.ladder .a{background:#C7F0D8}.ladder .b{background:#FEF3C7}.ladder .c{background:#FBD5D5}
-.stack{display:flex;flex-direction:column;gap:6px;align-items:center;max-width:520px;margin:0 auto}
-.stack div{width:100%;text-align:center;padding:12px;border-radius:16px;font-weight:700;font-family:'Prompt','Sarabun',sans-serif}
-.stack .arr{width:auto;padding:0;color:var(--muted);font-size:20px;background:none!important}
-.hl{box-shadow:0 0 0 4px var(--yellow)}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);border-radius:24px;overflow:hidden;text-align:center;font-weight:700;box-shadow:var(--clay)}
+.ladder div{padding:16px 8px;font-size:16px}
+.ladder .a{background:var(--lblue)}.ladder .b{background:var(--cream)}.ladder .c{background:#F1ECFF}
+.trio{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-bottom:6px}
+.stack{display:flex;flex-direction:column;gap:6px;align-items:center;max-width:540px;margin:0 auto}
+.stack div:not(.arr){width:100%;display:flex;align-items:center;gap:12px;padding:8px 18px;border-radius:26px;font-weight:600;font-family:'Prompt','Sarabun',sans-serif;box-shadow:var(--clay);font-size:18px}
+.stack .arr{padding:0;color:var(--purple);font-size:20px;line-height:1;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.si{display:block;flex:none}
+.hl{outline:4px solid var(--yellow);outline-offset:2px}
 
-/* explorer / ram */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tab{border:2px solid #C9DAF5;background:#fff;border-radius:99px;padding:6px 16px;font-weight:700;color:var(--blue)}
-.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.panel{background:var(--bg);border-radius:18px;padding:18px 20px;min-height:110px}
-.panel .em{font-size:44px;float:left;margin-right:16px}
-.ram{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px 0}
-.ram i{height:30px;border-radius:6px;background:#DCEBFA;transition:background .3s}
-.apps{display:flex;gap:8px;flex-wrap:wrap}
-.app{border:2px solid var(--violet);background:#fff;border-radius:14px;padding:6px 14px;font-weight:700}
-.app.on{background:var(--violet);color:#fff}
-#ramMsg{font-weight:700;margin-top:8px;min-height:1.7em}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:0;background:#fff;border-radius:99px;padding:6px 18px;font-weight:700;color:var(--blue);box-shadow:var(--clay);transition:transform .25s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected=true]{background:var(--blue);color:#fff;box-shadow:inset 3px 4px 8px rgba(30,60,150,.4)}
+.panel{background:var(--lblue);border-radius:24px;padding:18px 22px;min-height:110px;box-shadow:var(--well);display:flex;gap:16px;align-items:center}
+.panel .ico{flex:none}
+.ram{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:12px 0;padding:10px;background:var(--lblue);border-radius:18px;box-shadow:var(--well)}
+.ram i{height:30px;border-radius:9px;background:#fff;box-shadow:inset 1px 2px 3px rgba(91,141,239,.2);transition:background .3s}
+.apps{display:flex;gap:10px;flex-wrap:wrap}
+.app{border:0;background:#fff;border-radius:99px;padding:6px 16px;font-weight:700;box-shadow:var(--clay);transition:transform .25s}
+.app:hover{transform:translateY(-2px)}
+.app.on{background:var(--purple);color:#fff;box-shadow:inset 3px 4px 8px rgba(40,20,110,.4)}
+#ramMsg{font-weight:700;margin-top:10px;min-height:1.7em}
+.fig{background:#fff;border-radius:var(--r);padding:14px;box-shadow:var(--clay)}
+.flowfig{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;font-weight:700;font-size:15px}
+.flowfig svg.ar{width:90px;height:24px}
 
-/* activity */
-.act{background:linear-gradient(160deg,#FFFBE0,#F3EEFF);border-radius:28px;padding:24px;margin-top:34px}
-.act h3{font-size:22px;color:var(--violet)}
-.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;margin:14px 0;padding:12px;background:#fff;border-radius:18px}
-.tok{border:2px solid var(--violet);background:#fff;border-radius:12px;padding:6px 14px;font-weight:700;cursor:grab;user-select:none}
-.tok.sel{background:var(--violet);color:#fff;transform:scale(1.06)}
-.bk{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.bucket{border:3px dashed #B9A6F5;border-radius:18px;background:#fff;padding:12px;min-height:130px;cursor:pointer}
-.bucket:hover,.bucket.over{background:#F3EEFF;border-color:var(--violet)}
-.bucket h4{font-size:17px;margin-bottom:6px;color:var(--blue)}
-.bucket .got{display:inline-block;background:#DCFCE7;color:#14532D;border-radius:10px;padding:0 10px;margin:3px;font-weight:700;font-size:16px;animation:pop .3s}
-@keyframes pop{from{transform:scale(.4)}}
+.act{background:#F1ECFF;border-radius:34px;padding:24px;margin-top:40px;box-shadow:var(--clay)}
+.mission{display:flex;gap:14px;align-items:center}
+.mission .tag{background:var(--yellow);border-radius:99px;padding:0 14px;font-weight:700;font-size:13px;box-shadow:inset 0 2px 3px #fff}
+.mission h3{font-size:22px;margin-top:4px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;margin:14px 0;padding:14px;background:#fff;border-radius:22px;box-shadow:var(--well)}
+.tok{border:0;background:#fff;border-radius:16px;padding:6px 16px;font-weight:700;cursor:grab;user-select:none;box-shadow:var(--clay);transition:transform .25s}
+.tok:hover{transform:translateY(-2px)}
+.tok.sel{background:var(--purple);color:#fff;transform:translateY(-3px);box-shadow:0 10px 16px rgba(142,121,214,.5),inset 0 3px 5px rgba(255,255,255,.4)}
+.bk{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bucket{border:0;border-radius:24px;background:#fff;padding:14px;min-height:130px;cursor:pointer;box-shadow:var(--well);transition:background .25s}
+.bucket:hover,.bucket.over{background:var(--cream)}
+.bucket h4{font-size:18px;margin-bottom:6px;color:var(--blue);font-weight:600}
+.bucket .got{display:inline-block;background:var(--lblue);border-radius:12px;padding:0 12px;margin:3px;font-weight:700;font-size:15px;box-shadow:var(--clay);animation:pop .3s}
+@keyframes pop{from{transform:scale(.5)}}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .fb{min-height:1.8em;font-weight:700;margin:10px 0}
 .good{color:var(--ok)}.warn{color:var(--bad)}
-.q{background:#fff;border-radius:18px;padding:16px 18px;margin:12px 0}
+.q{background:#fff;border-radius:24px;padding:16px 20px;margin:14px 0;box-shadow:var(--clay)}
 .q p{font-weight:700;margin-bottom:8px}
-.opt{display:block;width:100%;text-align:left;border:2px solid #D9E4F5;background:#fff;border-radius:12px;padding:8px 14px;margin:6px 0;transition:background .2s}
-.opt:hover{background:#F0F6FF}
-.opt.right{background:#DCFCE7;border-color:var(--ok)}
-.opt.wrong{background:#FEE2E2;border-color:var(--bad)}
-.why{font-size:16px;color:var(--muted);margin-top:4px;display:none}
+.opt{display:block;width:100%;text-align:left;border:0;background:var(--lblue);border-radius:16px;padding:8px 16px;margin:8px 0;box-shadow:var(--clay);transition:transform .25s,background .25s}
+.opt:hover{transform:translateY(-2px)}
+.opt.right{background:#DDF3E8;box-shadow:inset 3px 4px 8px rgba(46,158,107,.3)}
+.opt.wrong{background:#FDE5E3;box-shadow:inset 3px 4px 8px rgba(217,83,79,.3)}
+.why{font-size:15px;color:var(--muted);margin-top:4px;display:none}
 .score{font-family:'Prompt','Sarabun',sans-serif;font-size:22px;font-weight:600;color:var(--blue);margin-top:10px}
 
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
-.trophy{text-align:center;padding:20px;border-radius:var(--r);background:#FFF3B0;margin-top:20px;display:none;font-family:'Prompt','Sarabun',sans-serif;font-size:22px}
-footer{text-align:center;padding:26px 20px;color:var(--muted);font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.trophy{display:none;align-items:center;gap:16px;justify-content:center;padding:18px;border-radius:var(--r);background:var(--cream);margin-top:24px;box-shadow:var(--clay);font-family:'Prompt','Sarabun',sans-serif;font-size:22px;font-weight:600}
+.trophy small{font-family:'Sarabun',sans-serif;font-size:15px;color:var(--muted);font-weight:400}
+footer{text-align:center;padding:26px 20px;color:var(--muted);font-size:14px}
 
-
-.scene{position:relative;width:min(100%,430px);aspect-ratio:1/.95;margin:0 auto}
-.scene>svg.bg{position:absolute;inset:0;width:100%;height:100%}
-.scene .rb{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:48%}
-.scene .rb svg{width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(37,99,235,.3))}
-.fl{position:absolute;font-family:'Prompt','Sarabun',sans-serif;font-weight:700;border-radius:16px;display:grid;place-items:center;box-shadow:0 8px 0 rgba(30,42,74,.15);animation:float 3.4s ease-in-out infinite}
-.banner{position:relative;overflow:hidden;border-radius:30px;padding:26px 28px;color:#fff;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 14px 34px rgba(37,99,235,.25)}
-.banner:before,.banner:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
-.banner:before{width:220px;height:220px;right:-50px;top:-80px}.banner:after{width:120px;height:120px;left:40%;bottom:-60px}
-.banner>*{position:relative;z-index:1}
-.banner .bi{width:88px;height:88px;border-radius:26px;background:#fff;display:grid;place-items:center;font-size:48px;box-shadow:0 8px 0 rgba(0,0,0,.18);transform:rotate(-6deg)}
-.banner h2{font-size:clamp(22px,4vw,34px);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
-.banner .num{background:var(--yellow);color:#3B2F00;font-family:'Prompt','Sarabun',sans-serif;font-weight:700;border-radius:99px;padding:0 14px;display:inline-block;margin-bottom:4px}
-.banner .min{background:rgba(255,255,255,.25);border-radius:99px;padding:2px 14px;font-weight:700;font-size:16px;margin-top:6px;display:inline-block}
-.banner .bx{margin-left:auto;display:flex;align-items:flex-end;gap:10px}
-.banner .sym{font-family:'Prompt','Sarabun',sans-serif;font-weight:700;font-size:26px;background:rgba(255,255,255,.22);border-radius:18px;padding:6px 16px;margin-bottom:60px}
-.bub{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fff;font-size:44px;box-shadow:0 8px 0 rgba(30,42,74,.12);transition:transform .25s}
-.lcard:hover .bub{transform:scale(1.12) rotate(-8deg)}
-.block h3{display:inline-block;border-left:8px solid var(--violet);padding:0 16px 0 12px;background:linear-gradient(90deg,#EDE9FE,transparent);border-radius:6px}
-.mini .em{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:#fff;box-shadow:0 5px 0 rgba(37,99,235,.18);margin-bottom:8px;transform:rotate(-4deg);line-height:1}
-.stack div:not(.arr){box-shadow:0 7px 0 rgba(30,42,74,.14);font-size:19px}
-.stack .arr{animation:bob 1.3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(5px)}}
-.fig{background:#fff;border-radius:24px;padding:10px;box-shadow:var(--shadow);text-align:center}
-.fig svg{max-width:100%;height:auto}
+@media(max-width:860px){.banner .bx{display:none}}
 @media(max-width:760px){
-  body{font-size:17px}
+  body{font-size:16px}
   .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero .sub{margin-left:auto;margin-right:auto}
   .chips{justify-content:center}
   .hero-art{order:-1}
-  .banner .bx{display:none}
   .top span{display:none}
   .ram{grid-template-columns:repeat(6,1fr)}
-  .lhead .min{margin-left:0}
+  .panel{flex-direction:column;text-align:center}
+  .mission svg{width:56px;height:auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -187,19 +185,19 @@ footer{text-align:center;padding:26px 20px;color:var(--muted);font-size:15px}
 <body>
 
 <div class="top"><div class="wrap">
-  <b>🤖 OS Learning</b>
+  <b data-ic="byte" data-s="34">BYTE · OS Learning</b>
   <div class="bar" role="progressbar" aria-label="ความคืบหน้า"><i id="pbar"></i></div>
   <span id="ptxt">0 / 9 บท</span>
 </div></div>
 
 <header class="hero"><div class="wrap">
   <div>
-    <h1><span>หลักการทำงานของ</span><br><span>โปรแกรมระบบปฏิบัติการ</span></h1>
+    <h1><span>หลักการทำงานของ</span><br><span class="acc">โปรแกรมระบบปฏิบัติการ</span></h1>
     <p class="sub">มาเรียนรู้กันว่าเบื้องหลังคอมพิวเตอร์ทำงานอย่างไร!</p>
     <div class="chips">
-      <span class="chip">⏱️ 120 นาที</span>
-      <span class="chip">📚 9 บทเรียน</span>
-      <span class="chip">🎮 มีกิจกรรมทุกบท</span>
+      <span class="chip" data-ic="gear" data-s="30">120 นาที</span>
+      <span class="chip" data-ic="folder" data-s="30">9 บทเรียน</span>
+      <span class="chip" data-ic="game" data-s="30">มีกิจกรรมทุกบท</span>
     </div>
     <button class="btn" id="startBtn">เริ่มเรียนรู้</button>
     <p style="margin-top:16px;font-size:15px;color:var(--muted)">วิชา 21910-2001 ระบบปฏิบัติการคอมพิวเตอร์ · ปวช.1</p>
@@ -212,7 +210,7 @@ footer{text-align:center;padding:26px 20px;color:var(--muted);font-size:15px}
 <section id="plan"><div class="wrap">
   <div class="sec-h"><h2>แผนการเรียนรู้</h2><p>เลือกบทเรียนได้เลย หรือเรียนไล่ไปตามลำดับ</p></div>
   <div class="intro">
-    <div style="font-size:42px">🎯</div>
+    <div data-ic="bulb" data-s="64"></div>
     <div style="flex:1;min-width:220px"><div class="pf">กิจกรรมนำเข้า (5 นาที)</div>ถ้าคอมพิวเตอร์ไม่มีระบบปฏิบัติการ จะเกิดอะไรขึ้น?</div>
     <div class="poll">
       <button data-a="หน้าจอดำสนิท ไม่รู้จะสั่งอะไรเลย!">เปิดไม่ติด</button>
@@ -233,53 +231,106 @@ footer{text-align:center;padding:26px 20px;color:var(--muted);font-size:15px}
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
-/* ---------- mascot & illustrations (SVG) ---------- */
-function robot(w=200,mood='happy'){
-  const mouth=mood==='think'?'<path d="M82 118h36" stroke="#1E2A4A" stroke-width="5" stroke-linecap="round"/>':'<path d="M78 112q22 22 44 0" fill="none" stroke="#1E2A4A" stroke-width="5" stroke-linecap="round"/>';
-  return `<svg width="${w}" viewBox="0 0 200 220" role="img" aria-label="หุ่นยนต์ผู้ช่วยสอนชื่อบิตตี้">
-  <line x1="100" y1="22" x2="100" y2="44" stroke="#8B5CF6" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="100" cy="18" r="10" fill="#FACC15"/>
-  <rect x="38" y="42" width="124" height="100" rx="34" fill="#38BDF8"/>
-  <rect x="50" y="54" width="100" height="76" rx="26" fill="#fff"/>
-  <circle cx="78" cy="88" r="11" fill="#1E2A4A"/><circle cx="122" cy="88" r="11" fill="#1E2A4A"/>
-  <circle cx="82" cy="84" r="4" fill="#fff"/><circle cx="126" cy="84" r="4" fill="#fff"/>
-  <circle cx="62" cy="108" r="7" fill="#FBCFE8"/><circle cx="138" cy="108" r="7" fill="#FBCFE8"/>
-  ${mouth}
-  <rect x="62" y="148" width="76" height="56" rx="22" fill="#2563EB"/>
-  <circle cx="100" cy="176" r="12" fill="#FACC15"/><text x="100" y="181" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB" font-family="Prompt">OS</text>
-  <rect x="26" y="152" width="30" height="16" rx="8" fill="#38BDF8" transform="rotate(-25 40 160)"/>
-  <rect x="144" y="152" width="30" height="16" rx="8" fill="#38BDF8" transform="rotate(25 160 160)"/>
-  <rect x="68" y="202" width="22" height="14" rx="7" fill="#8B5CF6"/><rect x="110" y="202" width="22" height="14" rx="7" fill="#8B5CF6"/>
-  </svg>`;
+/* ---------- 3D clay illustration kit (SVG) ---------- */
+const G={cBlue:['#A9C6FA','#5B8DEF','#3F6FD6'],cSky:['#E6F4FF','#A8D8FF','#78BCEE'],cLav:['#E6DDFC','#B9A5F5','#9783E0'],cPur:['#BDAEF2','#8E79D6','#6F5BBB'],cYel:['#FFF5D3','#FFE29A','#F0C45E'],cCream:['#FFFFFF','#FFF8E9','#EBDDBB'],cWhite:['#FFFFFF','#F3F7FF','#D3DFF5'],cInk:['#51669A','#263653','#18233A']};
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+${Object.entries(G).map(([k,v])=>`<radialGradient id="${k}" cx=".3" cy=".22" r=".95"><stop offset="0" stop-color="${v[0]}"/><stop offset=".55" stop-color="${v[1]}"/><stop offset="1" stop-color="${v[2]}"/></radialGradient>`).join('')}
+<filter id="blur"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="clay" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="bl"/>
+ <feOffset in="bl" dx="4" dy="5" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="hiA"/>
+ <feFlood flood-color="#fff" flood-opacity=".8"/><feComposite in2="hiA" operator="in" result="hi"/>
+ <feOffset in="bl" dx="-4" dy="-5" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="loA"/>
+ <feFlood flood-color="#1B2A6B" flood-opacity=".28"/><feComposite in2="loA" operator="in" result="lo"/>
+ <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="hi"/><feMergeNode in="lo"/></feMerge></filter>
+</defs></svg>`);
+const F=g=>`fill="url(#${g})" filter="url(#clay)"`;
+const SH=(rx=38)=>`<ellipse cx="60" cy="111" rx="${rx}" ry="6" fill="#5B8DEF" opacity=".3" filter="url(#blur)"/>`;
+const ICONS={
+ pc:()=>`${SH(40)}<rect x="52" y="80" width="16" height="20" rx="6" ${F('cSky')}/><rect x="34" y="96" width="52" height="11" rx="5.5" ${F('cLav')}/><rect x="10" y="12" width="100" height="74" rx="20" ${F('cBlue')}/><rect x="21" y="23" width="78" height="52" rx="12" ${F('cInk')}/><text x="60" y="57" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#A8D8FF">0101</text>`,
+ cpu:()=>`${SH(34)}${[0,1,2,3,4].map(k=>`<rect x="${27+k*14}" y="9" width="7" height="14" rx="3" fill="#F0C45E"/><rect x="${27+k*14}" y="93" width="7" height="14" rx="3" fill="#F0C45E"/><rect x="9" y="${27+k*14}" width="14" height="7" rx="3" fill="#F0C45E"/><rect x="97" y="${27+k*14}" width="14" height="7" rx="3" fill="#F0C45E"/>`).join('')}<rect x="20" y="20" width="80" height="80" rx="18" ${F('cBlue')}/><rect x="36" y="36" width="48" height="48" rx="12" ${F('cSky')}/><text x="60" y="66" text-anchor="middle" font-family="Prompt,sans-serif" font-size="17" font-weight="700" fill="#263653">CPU</text>`,
+ ram:()=>`${SH(46)}<rect x="6" y="28" width="108" height="62" rx="14" ${F('cLav')}/>${[0,1,2,3].map(k=>`<rect x="${17+k*24}" y="38" width="19" height="28" rx="6" ${F('cCream')}/>`).join('')}<rect x="14" y="76" width="92" height="8" rx="4" fill="#F0C45E"/><text x="60" y="106" text-anchor="middle" font-size="0"> </text>`,
+ disk:()=>`${SH(42)}<rect x="12" y="26" width="96" height="68" rx="20" ${F('cWhite')}/><circle cx="42" cy="54" r="15" ${F('cLav')}/><circle cx="42" cy="54" r="5" fill="#fff"/><rect x="66" y="48" width="30" height="8" rx="4" ${F('cSky')}/><circle cx="92" cy="78" r="5" ${F('cYel')}/>`,
+ folder:()=>`${SH(46)}<rect x="8" y="22" width="104" height="76" rx="16" ${F('cLav')}/><rect x="8" y="14" width="46" height="26" rx="12" ${F('cLav')}/><rect x="8" y="42" width="104" height="58" rx="16" ${F('cYel')}/>`,
+ file:()=>`${SH(34)}<rect x="24" y="8" width="72" height="98" rx="16" ${F('cWhite')}/><rect x="37" y="30" width="46" height="8" rx="4" ${F('cSky')}/><rect x="37" y="48" width="46" height="8" rx="4" ${F('cSky')}/><rect x="37" y="66" width="30" height="8" rx="4" ${F('cLav')}/>`,
+ cloud:()=>`${SH(44)}<g fill="#BFE1FF" filter="url(#clay)"><circle cx="38" cy="72" r="22"/><circle cx="64" cy="52" r="28"/><circle cx="90" cy="72" r="22"/><rect x="38" y="68" width="54" height="26" rx="13"/></g><path d="M60 84V60M50 69l10-10 10 10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ shield:()=>`${SH(34)}<path d="M60 6L102 21V56C102 84 84 101 60 112C36 101 18 84 18 56V21Z" ${F('cBlue')}/><path d="M41 58l14 14 26-28" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ zip:()=>`${SH(42)}<rect x="12" y="24" width="96" height="76" rx="18" ${F('cLav')}/><rect x="51" y="24" width="18" height="46" rx="4" ${F('cYel')}/>${[0,1,2].map(k=>`<rect x="51" y="${30+k*13}" width="18" height="5" fill="#F0C45E"/>`).join('')}<circle cx="60" cy="82" r="10" ${F('cCream')}/>`,
+ gear:()=>`${SH(34)}<g fill="#FFE29A" filter="url(#clay)"><circle cx="60" cy="58" r="34"/>${[0,1,2,3,4,5,6,7].map(k=>`<rect x="51" y="9" width="18" height="24" rx="7" transform="rotate(${k*45} 60 58)"/>`).join('')}</g><circle cx="60" cy="58" r="13" fill="#F5F8FF"/>`,
+ mouse:()=>`${SH(28)}<rect x="32" y="8" width="56" height="98" rx="28" ${F('cWhite')}/><path d="M60 10V48M34 48H86" stroke="#B9A5F5" stroke-width="3" fill="none"/><rect x="54" y="22" width="12" height="18" rx="6" ${F('cLav')}/>`,
+ keyboard:()=>`${SH(46)}<rect x="6" y="32" width="108" height="64" rx="18" ${F('cWhite')}/>${[0,1,2,3,4].map(k=>`<rect x="${16+k*19}" y="42" width="14" height="12" rx="4" fill="#A8D8FF"/>`).join('')}${[0,1,2,3].map(k=>`<rect x="${24+k*19}" y="60" width="14" height="12" rx="4" fill="#B9A5F5"/>`).join('')}<rect x="32" y="78" width="56" height="9" rx="4.5" fill="#A8D8FF"/>`,
+ window:()=>`${SH(44)}<rect x="8" y="14" width="104" height="90" rx="18" ${F('cWhite')}/><rect x="8" y="14" width="104" height="28" rx="14" ${F('cBlue')}/><circle cx="24" cy="28" r="5" fill="#FFE29A"/><circle cx="38" cy="28" r="5" fill="#fff"/><circle cx="52" cy="28" r="5" fill="#A8D8FF"/><rect x="22" y="54" width="76" height="8" rx="4" fill="#A8D8FF"/><rect x="22" y="70" width="52" height="8" rx="4" fill="#B9A5F5"/><rect x="22" y="86" width="64" height="8" rx="4" fill="#A8D8FF"/>`,
+ terminal:()=>`${SH(44)}<rect x="8" y="14" width="104" height="90" rx="18" ${F('cInk')}/><text x="26" y="68" font-family="monospace" font-size="30" font-weight="700" fill="#A8D8FF">&gt;_</text>`,
+ phone:()=>`${SH(28)}<rect x="30" y="5" width="60" height="106" rx="18" ${F('cBlue')}/><rect x="37" y="19" width="46" height="78" rx="10" ${F('cCream')}/><circle cx="50" cy="36" r="6" fill="#B9A5F5"/><circle cx="70" cy="36" r="6" fill="#FFE29A"/><circle cx="50" cy="58" r="6" fill="#A8D8FF"/><circle cx="70" cy="58" r="6" fill="#B9A5F5"/><rect x="48" y="9" width="24" height="4" rx="2" fill="#263653"/>`,
+ browser:()=>`${SH(44)}<rect x="8" y="14" width="104" height="90" rx="18" ${F('cWhite')}/><rect x="8" y="14" width="104" height="26" rx="13" ${F('cSky')}/><circle cx="60" cy="72" r="24" ${F('cBlue')}/><path d="M36 72H84M60 48C48 62 48 82 60 96C72 82 72 62 60 48" stroke="#fff" stroke-width="3" fill="none"/>`,
+ sheet:()=>`${SH(36)}<rect x="14" y="8" width="92" height="100" rx="16" ${F('cWhite')}/><rect x="24" y="20" width="72" height="14" rx="5" fill="#B9A5F5"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${24+c*25}" y="${42+r*20}" width="21" height="15" rx="4" fill="${(r+c)%2?'#A8D8FF':'#EAF3FF'}"/>`).join('')).join('')}`,
+ slide:()=>`${SH(40)}<rect x="52" y="84" width="16" height="18" rx="6" ${F('cSky')}/><rect x="34" y="98" width="52" height="9" rx="4.5" ${F('cLav')}/><rect x="8" y="14" width="104" height="74" rx="18" ${F('cWhite')}/><rect x="26" y="52" width="16" height="24" rx="5" fill="#A8D8FF"/><rect x="48" y="38" width="16" height="38" rx="5" fill="#5B8DEF"/><rect x="70" y="28" width="16" height="48" rx="5" fill="#B9A5F5"/>`,
+ game:()=>`${SH(46)}<rect x="6" y="32" width="108" height="62" rx="31" ${F('cLav')}/><rect x="26" y="56" width="30" height="10" rx="5" fill="#FFF8E9"/><rect x="36" y="46" width="10" height="30" rx="5" fill="#FFF8E9"/><circle cx="82" cy="52" r="7" fill="#FFE29A"/><circle cx="96" cy="66" r="7" fill="#A8D8FF"/>`,
+ chat:()=>`${SH(40)}<path d="M26 92L30 70" stroke="none"/><rect x="8" y="14" width="104" height="70" rx="28" ${F('cBlue')}/><path d="M30 80L24 104L52 82Z" fill="#4272D6"/><circle cx="38" cy="49" r="6" fill="#fff"/><circle cx="60" cy="49" r="6" fill="#fff"/><circle cx="82" cy="49" r="6" fill="#fff"/>`,
+ play:()=>`${SH(44)}<rect x="8" y="20" width="104" height="76" rx="24" ${F('cLav')}/><path d="M50 40L82 58L50 76Z" fill="#FFF8E9" stroke="#FFF8E9" stroke-width="8" stroke-linejoin="round"/>`,
+ bulb:()=>`${SH(26)}<circle cx="60" cy="46" r="36" ${F('cYel')}/><rect x="44" y="80" width="32" height="22" rx="9" ${F('cSky')}/>`,
+ trophy:()=>`${SH(34)}<circle cx="26" cy="38" r="13" fill="none" stroke="#F0C45E" stroke-width="8"/><circle cx="94" cy="38" r="13" fill="none" stroke="#F0C45E" stroke-width="8"/><rect x="32" y="10" width="56" height="58" rx="24" ${F('cYel')}/><rect x="51" y="64" width="18" height="22" rx="6" ${F('cYel')}/><rect x="32" y="84" width="56" height="18" rx="9" ${F('cLav')}/>`,
+ star:()=>`${SH(30)}<path d="M60 8l15 31 34 4-25 23 7 34-31-17-31 17 7-34-25-23 34-4z" ${F('cYel')} stroke="#FFE29A" stroke-width="10" stroke-linejoin="round"/>`,
+ user:()=>`${SH(30)}<circle cx="60" cy="36" r="24" ${F('cYel')}/><rect x="26" y="66" width="68" height="40" rx="22" ${F('cLav')}/>`
+};
+function byte(w=200){
+ return `<svg viewBox="0 0 200 250" width="${w}" role="img" aria-label="BYTE หุ่นยนต์ผู้ช่วยสอน">
+ <ellipse cx="100" cy="239" rx="56" ry="8" fill="#5B8DEF" opacity=".3" filter="url(#blur)"/>
+ <rect x="66" y="196" width="28" height="38" rx="14" ${F('cBlue')}/><rect x="106" y="196" width="28" height="38" rx="14" ${F('cBlue')}/>
+ <rect x="30" y="148" width="40" height="26" rx="13" transform="rotate(-24 50 161)" ${F('cWhite')}/><rect x="130" y="148" width="40" height="26" rx="13" transform="rotate(24 150 161)" ${F('cWhite')}/>
+ <rect x="56" y="136" width="88" height="76" rx="36" ${F('cWhite')}/><rect x="77" y="154" width="46" height="34" rx="14" ${F('cSky')}/><circle cx="100" cy="171" r="8" ${F('cYel')}/>
+ <rect x="94" y="12" width="12" height="32" rx="6" ${F('cLav')}/><circle cx="100" cy="14" r="12" ${F('cYel')}/>
+ <rect x="16" y="74" width="24" height="40" rx="11" ${F('cBlue')}/><rect x="160" y="74" width="24" height="40" rx="11" ${F('cBlue')}/>
+ <rect x="28" y="36" width="144" height="114" rx="50" ${F('cWhite')}/>
+ <rect x="46" y="54" width="108" height="78" rx="34" ${F('cInk')}/>
+ <rect x="68" y="76" width="22" height="32" rx="11" fill="#A8D8FF"/><rect x="110" y="76" width="22" height="32" rx="11" fill="#A8D8FF"/>
+ <circle cx="76" cy="86" r="4.5" fill="#fff"/><circle cx="118" cy="86" r="4.5" fill="#fff"/>
+ <path d="M89 116q11 9 22 0" stroke="#A8D8FF" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <ellipse cx="64" cy="114" rx="8" ry="4.5" fill="#B9A5F5" opacity=".85"/><ellipse cx="136" cy="114" rx="8" ry="4.5" fill="#B9A5F5" opacity=".85"/>
+ </svg>`;
 }
-function pcArt(w=300,txt='0 1 0 1'){
-  return `<svg width="${w}" viewBox="0 0 300 240" role="img" aria-label="คอมพิวเตอร์การ์ตูน">
-  <rect x="30" y="20" width="240" height="160" rx="22" fill="#2563EB"/>
-  <rect x="44" y="34" width="212" height="130" rx="14" fill="#0F1B3D"/>
-  <text x="150" y="82" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#38BDF8">${txt}</text>
-  <text x="150" y="112" text-anchor="middle" font-family="monospace" font-size="20" fill="#FACC15">1 1 0 0 1</text>
-  <circle cx="115" cy="140" r="6" fill="#fff"/><circle cx="185" cy="140" r="6" fill="#fff"/>
-  <path d="M132 146q18 14 36 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-  <rect x="130" y="180" width="40" height="30" fill="#38BDF8"/><rect x="90" y="208" width="120" height="14" rx="7" fill="#8B5CF6"/>
-  </svg>`;
+const robot=(w)=>byte(w);
+function ic(spec,size=64){
+ let [n,t,g]=String(spec).split(':');
+ if(n==='byte')return byte(size);
+ let body;
+ if(n==='tag'){const len=(t||'').length;body=`${SH(36)}<rect x="12" y="10" width="96" height="96" rx="30" ${F(g||'cLav')}/><text x="60" y="${len>3?66:70}" text-anchor="middle" font-family="Prompt,Sarabun,sans-serif" font-weight="700" font-size="${len>4?20:len>2?28:44}" fill="${(g==='cYel'||g==='cCream'||g==='cWhite'||g==='cSky')?'#263653':'#fff'}">${t}</text>`;}
+ else body=(ICONS[n]||ICONS.bulb)();
+ return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true">${body}</svg>`;
 }
-function cpuRam(){
- const pins=(x,y,vert)=>Array.from({length:8},(_,k)=>vert?`<rect x="${x+k*14}" y="${y}" width="6" height="12" rx="2" fill="#FACC15"/>`:`<rect x="${x}" y="${y+k*14}" width="12" height="6" rx="2" fill="#FACC15"/>`).join('');
- return `<svg viewBox="0 0 620 230" width="620" role="img" aria-label="ภาพการ์ตูน CPU และ RAM ที่มี OS เป็นผู้จัดการ">
-  <rect x="60" y="50" width="130" height="130" rx="22" fill="#2563EB"/>${pins(78,38,true)}${pins(78,178,true)}${pins(48,68,false)}${pins(190,68,false)}
-  <rect x="82" y="72" width="86" height="86" rx="14" fill="#38BDF8"/><circle cx="108" cy="108" r="6" fill="#1E2A4A"/><circle cx="142" cy="108" r="6" fill="#1E2A4A"/><path d="M110 132q15 12 30 0" stroke="#1E2A4A" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <text x="125" y="212" text-anchor="middle" font-family="Prompt,Sarabun,sans-serif" font-weight="700" fill="#2563EB" font-size="18">CPU คิดคำนวณ</text>
-  <rect x="400" y="70" width="190" height="90" rx="12" fill="#8B5CF6"/>
-  ${[0,1,2,3].map(k=>`<rect x="${414+k*43}" y="82" width="34" height="40" rx="6" fill="${['#FACC15','#38BDF8','#F472B6','#fff'][k]}"/>`).join('')}
-  <rect x="414" y="132" width="162" height="8" rx="4" fill="#fff" opacity=".5"/>
-  <text x="495" y="212" text-anchor="middle" font-family="Prompt,Sarabun,sans-serif" font-weight="700" fill="#8B5CF6" font-size="18">RAM โต๊ะทำงานชั่วคราว</text>
-  <path d="M215 115h160" stroke="#FACC15" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1s" repeatCount="indefinite"/></path>
-  <path d="M365 100l16 15-16 15z" fill="#FACC15"/>
-  <g transform="translate(262,40) scale(.38)"><rect x="38" y="42" width="124" height="100" rx="34" fill="#38BDF8"/><rect x="50" y="54" width="100" height="76" rx="26" fill="#fff"/><circle cx="78" cy="88" r="11" fill="#1E2A4A"/><circle cx="122" cy="88" r="11" fill="#1E2A4A"/><path d="M78 112q22 22 44 0" fill="none" stroke="#1E2A4A" stroke-width="5" stroke-linecap="round"/></g>
-  <text x="295" y="150" text-anchor="middle" font-family="Prompt,Sarabun,sans-serif" font-size="15" font-weight="700" fill="#1E2A4A">OS จัดคิวให้</text>
- </svg>`;}
-function bubbleTip(txt,mood){return `<div class="tip">${robot(64,mood)}<div><b>บิตตี้บอกว่า:</b> ${txt}</div></div>`}
+const EMO={'🔢':'tag:01:cLav','🔤':'tag:MOV:cYel','🌈':'tag:Hi:cSky','🐍':'tag:Py:cBlue','⚙️':'gear','☕':'tag:Java:cLav','💬':'chat','🎮':'game','📺':'play','🏦':'phone','🛠️':'gear','🪟':'window','📄':'file','🍎':'tag:Mac:cWhite','🐧':'tag:Linux:cYel','🤖':'phone','📱':'phone','🛡️':'shield','🗜️':'zip','🧹':'disk','💽':'cloud','📊':'window','🔍':'disk','📝':'file','📈':'sheet','📽️':'slide','🌐':'browser','🖌️':'tag:Ps:cLav','🧍':'tag:1:cSky','👥':'tag:N:cLav','1️⃣':'tag:1:cYel','🔀':'tag:xN:cBlue','📦':'folder','⏲️':'gear','🚨':'tag:!:cYel','⌨️':'terminal','🖱️':'mouse','🧠':'cpu','💾':'disk','🗂️':'tag:SW:cYel','🧭':'tag:OS:cLav','🧰':'shield','🎨':'slide','🏆':'trophy','🧩':'ram','📁':'folder','🖨️':'mouse','🔄':'gear','⚡':'cpu','🖥️':'pc','🧑':'user'};
+const icOf=(e,s)=>ic(EMO[e]||'bulb',s);
+const si=k=>`<i class="si">${ic(k,40)}</i>`;
+const ei=h=>h.replace(/<div class="em">([^<]+)<\/div>/g,(m,e)=>`<div class="ico">${icOf(e.trim(),62)}</div>`);
+const trio=(a,b,c)=>`<div class="trio">${ic(a,72)}${ic(b,72)}${ic(c,64)}</div>`;
+function fillIc(root=document){$$('[data-ic]',root).forEach(el=>{el.insertAdjacentHTML('afterbegin',ic(el.dataset.ic,+el.dataset.s||40));el.removeAttribute('data-ic')})}
+const it=(spec,s,x,y,d,fl)=>`<span class="it${fl?' fl':''}" style="left:${x}%;top:${y}%;width:${s}%;${d?`animation-delay:${d}s`:''}">${ic(spec,'100%')}</span>`;
+
+/* scenes for each lesson banner (illustrations explain the topic) */
+function hub(){
+ return `<svg viewBox="0 0 100 62" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="#A8D8FF" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"><line x1="50" y1="31" x2="17" y2="14"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line><line x1="50" y1="31" x2="83" y2="14"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line><line x1="50" y1="31" x2="17" y2="50"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line><line x1="50" y1="31" x2="83" y2="50"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line></g></svg>`
+ +it('cpu',24,5,0)+it('ram',24,71,0)+it('disk',24,5,38)+it('mouse',22,72,38)+it('tag:OS:cBlue',30,35,22);
+}
+const SCENES=[
+ ()=>it('pc',50,25,18)+it('tag:0:cYel',20,2,4,0,1)+it('tag:1:cLav',20,78,0,.8,1)+it('tag:1:cSky',17,82,60,.4,1)+it('tag:0:cLav',17,0,62,1.2,1),
+ ()=>it('pc',46,26,20)+it('cpu',24,0,6,0,1)+it('window',28,74,48,.7,1),
+ ()=>it('gear',34,6,16,0,1)+it('window',42,46,28,.6,1),
+ hub,
+ ()=>it('terminal',40,6,24)+it('window',40,54,24,.5,1),
+ ()=>it('pc',38,2,26)+it('phone',27,42,18,.5,1)+it('tag:OS:cLav',24,74,40,.9,1),
+ ()=>it('shield',32,4,26,0,1)+it('zip',30,36,36,.6)+it('cloud',32,66,10,.3,1),
+ ()=>it('file',24,0,30)+it('sheet',26,26,8,.4,1)+it('slide',30,50,34)+it('browser',24,76,10,.8,1),
+ ()=>it('trophy',34,32,18,0,1)+it('star',18,6,10,.4,1)+it('star',15,80,50,.9,1)
+];
+const KW=[['ภาษาเครื่อง','ภาษาเดียวที่คอมพิวเตอร์เข้าใจโดยตรง คือเลขฐานสอง 0 และ 1'],['Software','ชุดคำสั่งที่สั่งให้ฮาร์ดแวร์ทำงาน จับต้องไม่ได้'],['System / Application','ซอฟต์แวร์ระบบดูแลเครื่อง ส่วนซอฟต์แวร์ประยุกต์ทำงานให้ผู้ใช้'],['Operating System (OS)','ซอฟต์แวร์ระบบที่เป็นตัวกลางระหว่างผู้ใช้ โปรแกรม และฮาร์ดแวร์'],['Multitasking','การทำหลายงานพร้อมกันในเครื่องเดียว'],['Open source','ซอร์สโค้ดเปิดให้ใช้และแก้ไขได้ เช่น Linux'],['Utility','โปรแกรมช่วยดูแลรักษาและเพิ่มประสิทธิภาพเครื่อง'],['Application','โปรแกรมที่ผู้ใช้เปิดใช้เพื่อทำงานหรือความบันเทิง'],['ทบทวน','ภาษา → ซอฟต์แวร์ → OS → Utility และ Application']];
 const mini=(em,h,p,c)=>`<div class="mini" ${c?`style="background:${c}"`:''}><div class="em">${em}</div><h4>${h}</h4><p>${p}</p></div>`;
+const mission=t=>`<div class="mission">${byte(64)}<div><span class="tag">ภารกิจ</span><h3>${t}</h3></div></div>`;
+function bubbleTip(txt){return `<div class="tip">${byte(64)}<div><b>BYTE บอกว่า:</b> ${txt}</div></div>`}
+function pcArt(w=260){return `<div style="width:${w}px;max-width:100%;margin:0 auto;position:relative;padding:6px 0">${ic('pc','100%')}</div>`}
+function cpuRam(){
+ const ar=`<svg class="ar" viewBox="0 0 90 24"><path d="M4 12h66" stroke="#FFE29A" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 12"><animate attributeName="stroke-dashoffset" from="0" to="-30" dur="1s" repeatCount="indefinite"/></path><path d="M68 3l17 9-17 9z" fill="#F0C45E"/></svg>`;
+ return `<div class="flowfig"><div>${ic('cpu',104)}CPU คิดคำนวณ</div>${ar}<div>${byte(84)}OS จัดคิวให้</div>${ar}<div>${ic('ram',104)}RAM โต๊ะทำงานชั่วคราว</div></div>`;
+}
 
 /* ---------- lesson data ---------- */
 const LESSONS=[
@@ -293,16 +344,16 @@ const LESSONS=[
     <div class="ladder"><div class="a">ภาษาคน<br>“สวัสดี”</div><div class="b">ภาษาระดับสูง<br>print("สวัสดี")</div><div class="c">ภาษาเครื่อง<br>0100 1000</div></div>
   </div></div>
  <div class="block"><h3>3 ระดับของภาษา</h3><div class="grid">
-  <div class="mini" style="background:#FBD5D5"><div class="em">🔢</div><h4>ภาษาเครื่อง (Machine Language)</h4><p>เป็นเลขฐานสอง 0 และ 1 เครื่องทำงานได้ทันที เร็วที่สุด แต่คนอ่านยากมาก</p><pre>10110000 01100001</pre></div>
-  <div class="mini" style="background:#FEF3C7"><div class="em">🔤</div><h4>ภาษาแอสเซมบลี (Assembly)</h4><p>ใช้ตัวย่อภาษาอังกฤษแทนเลข เช่น MOV, ADD ต้องมีตัวแปลภาษา (Assembler) แปลให้เป็นภาษาเครื่อง</p><pre><span class="k">MOV</span> AL, 61h</pre></div>
-  <div class="mini" style="background:#C7F0D8"><div class="em">🌈</div><h4>ภาษาระดับสูง (High-level)</h4><p>คล้ายภาษาอังกฤษ อ่านง่าย เขียนเร็ว ใช้ Compiler หรือ Interpreter แปลเป็นภาษาเครื่อง</p><pre>print("Hello")</pre></div>
+  <div class="mini" style="background:#F1ECFF"><div class="em">🔢</div><h4>ภาษาเครื่อง (Machine Language)</h4><p>เป็นเลขฐานสอง 0 และ 1 เครื่องทำงานได้ทันที เร็วที่สุด แต่คนอ่านยากมาก</p><pre>10110000 01100001</pre></div>
+  <div class="mini" style="background:#FFF8E9"><div class="em">🔤</div><h4>ภาษาแอสเซมบลี (Assembly)</h4><p>ใช้ตัวย่อภาษาอังกฤษแทนเลข เช่น MOV, ADD ต้องมีตัวแปลภาษา (Assembler) แปลให้เป็นภาษาเครื่อง</p><pre><span class="k">MOV</span> AL, 61h</pre></div>
+  <div class="mini" style="background:#E4F4FF"><div class="em">🌈</div><h4>ภาษาระดับสูง (High-level)</h4><p>คล้ายภาษาอังกฤษ อ่านง่าย เขียนเร็ว ใช้ Compiler หรือ Interpreter แปลเป็นภาษาเครื่อง</p><pre>print("Hello")</pre></div>
  </div></div>
  <div class="block"><h3>ตัวอย่างภาษาระดับสูง</h3><div class="grid">
   ${mini('🐍','Python','อ่านง่ายที่สุด เหมาะกับมือใหม่ ใช้ทำเว็บ AI และวิเคราะห์ข้อมูล')+'<pre style="margin-top:-6px;border-radius:0 0 14px 14px">print("Hello")</pre>'}
   ${mini('⚙️','C','เร็วและใกล้ฮาร์ดแวร์ ใช้เขียนระบบปฏิบัติการและโปรแกรมระบบ')+'<pre style="margin-top:-6px;border-radius:0 0 14px 14px">printf("Hello");</pre>'}
   ${mini('☕','Java','เขียนครั้งเดียวรันได้หลายเครื่อง ใช้ทำแอป Android และโปรแกรมองค์กร')+'<pre style="margin-top:-6px;border-radius:0 0 14px 14px">System.out.println("Hello");</pre>'}
  </div></div>`,
- act:{type:'sort',title:'🎮 กิจกรรม: จับคู่ตัวอย่างกับประเภทของภาษา',
+ act:{type:'sort',title:'กิจกรรม: จับคู่ตัวอย่างกับประเภทของภาษา',
   hint:'แตะข้อความ แล้วแตะกล่องที่ถูกต้อง (หรือลากไปวางก็ได้)',
   buckets:[['m','ภาษาเครื่อง'],['a','ภาษาแอสเซมบลี'],['h','ภาษาระดับสูง']],
   items:[['10110000 01100001','m'],['01001000 01101001','m'],['MOV AL, 61h','a'],['ADD AX, BX','a'],['print("Hi")','h'],['printf("Hi");','h'],['System.out.println("Hi");','h']]}},
@@ -313,19 +364,19 @@ const LESSONS=[
  <div class="block"><h3>ซอฟต์แวร์ (Software) คืออะไร?</h3>
   <p>ซอฟต์แวร์คือชุดคำสั่งหรือโปรแกรมที่สั่งให้ฮาร์ดแวร์ทำงาน เราจับต้องไม่ได้ แต่ใช้งานได้ทุกวัน</p>
   <div class="grid" style="align-items:center">
-   <div class="card" style="text-align:center"><div style="font-size:64px">🖥️⌨️🖱️</div><h4>Hardware</h4><p>อุปกรณ์ที่จับต้องได้ เช่น จอภาพ คีย์บอร์ด เมาส์ CPU RAM</p></div>
-   <div class="card" style="text-align:center"><div style="font-size:64px">📝🎵🌐</div><h4>Software</h4><p>โปรแกรมที่จับต้องไม่ได้ เช่น Word เพลงในเครื่องเล่น เว็บเบราว์เซอร์</p></div>
+   <div class="card" style="text-align:center">${trio('pc','keyboard','mouse')}<h4>Hardware</h4><p>อุปกรณ์ที่จับต้องได้ เช่น จอภาพ คีย์บอร์ด เมาส์ CPU RAM</p></div>
+   <div class="card" style="text-align:center">${trio('file','play','browser')}<h4>Software</h4><p>โปรแกรมที่จับต้องไม่ได้ เช่น Word เพลงในเครื่องเล่น เว็บเบราว์เซอร์</p></div>
   </div></div>
  <div class="block"><h3>ทำงานร่วมกันอย่างไร?</h3>
   <div class="stack">
-   <div style="background:#DBEAFE">🧑 ผู้ใช้สั่งงาน</div><div class="arr">⬇</div>
-   <div style="background:#EDE9FE">💾 ซอฟต์แวร์แปลคำสั่ง</div><div class="arr">⬇</div>
-   <div style="background:#FEF3C7">🖥️ ฮาร์ดแวร์ลงมือทำ</div>
+   <div style="background:#EAF3FF">${si('user')}ผู้ใช้สั่งงาน</div><div class="arr">⬇</div>
+   <div style="background:#F1ECFF">${si('window')}ซอฟต์แวร์แปลคำสั่ง</div><div class="arr">⬇</div>
+   <div style="background:#FFF8E9">${si('pc')}ฮาร์ดแวร์ลงมือทำ</div>
   </div></div>
  <div class="block"><h3>ซอฟต์แวร์ในชีวิตประจำวัน</h3><div class="grid">
   ${mini('💬','แอปแชต','คุยกับเพื่อน')}${mini('🎮','เกม','เล่นสนุก')}${mini('📺','แอปดูวิดีโอ','ดูคลิปและหนัง')}${mini('🏦','แอปธนาคาร','โอนเงิน ตรวจยอด')}
  </div></div>`,
- act:{type:'sort',title:'🎮 กิจกรรม: สิ่งนี้คือ Hardware หรือ Software?',
+ act:{type:'sort',title:'กิจกรรม: สิ่งนี้คือ Hardware หรือ Software?',
   hint:'แตะสิ่งของ แล้วแตะกล่องที่ใช่',
   buckets:[['hw','Hardware 🖥️'],['sw','Software 💾']],
   items:[['เมาส์','hw'],['คีย์บอร์ด','hw'],['หน่วยความจำ RAM','hw'],['จอภาพ','hw'],['เว็บเบราว์เซอร์','sw'],['โปรแกรม Word','sw'],['เกมในมือถือ','sw'],['แอปแชต','sw']]}},
@@ -338,21 +389,21 @@ const LESSONS=[
    <div class="pf" style="display:inline-block;background:var(--blue);color:#fff;border-radius:16px;padding:8px 24px;font-weight:600">ซอฟต์แวร์ (Software)</div>
    <div style="font-size:26px;color:var(--muted)">⬇ ⬇</div>
    <div class="grid">
-    <div class="mini" style="background:#DBEAFE"><h4>ซอฟต์แวร์ระบบ</h4><p>System Software</p><p>🛠️ ควบคุมและดูแลฮาร์ดแวร์</p><p><b>เช่น</b> Windows, Linux, Android, โปรแกรมอรรถประโยชน์</p></div>
-    <div class="mini" style="background:#EDE9FE"><h4>ซอฟต์แวร์ประยุกต์</h4><p>Application Software</p><p>🎯 ช่วยผู้ใช้ทำงานเฉพาะอย่าง</p><p><b>เช่น</b> Word, Excel, Chrome, เกม</p></div>
+    <div class="mini" style="background:#EAF3FF"><h4>ซอฟต์แวร์ระบบ</h4><p>System Software</p><p>ควบคุมและดูแลฮาร์ดแวร์</p><p><b>เช่น</b> Windows, Linux, Android, โปรแกรมอรรถประโยชน์</p></div>
+    <div class="mini" style="background:#F1ECFF"><h4>ซอฟต์แวร์ประยุกต์</h4><p>Application Software</p><p>ช่วยผู้ใช้ทำงานเฉพาะอย่าง</p><p><b>เช่น</b> Word, Excel, Chrome, เกม</p></div>
    </div></div></div>
  <div class="block"><h3>ผู้ใช้ – โปรแกรม – ฮาร์ดแวร์</h3>
   <div class="stack">
-   <div style="background:#FEF3C7">🧑 ผู้ใช้</div><div class="arr">⬍</div>
-   <div style="background:#EDE9FE">📝 ซอฟต์แวร์ประยุกต์ (เช่น Word)</div><div class="arr">⬍</div>
-   <div style="background:#DBEAFE">🪟 ซอฟต์แวร์ระบบ (เช่น Windows)</div><div class="arr">⬍</div>
-   <div style="background:#C7F0D8">🖥️ ฮาร์ดแวร์</div>
+   <div style="background:#FFF8E9">${si('user')}ผู้ใช้</div><div class="arr">⬍</div>
+   <div style="background:#F1ECFF">${si('file')}ซอฟต์แวร์ประยุกต์ (เช่น Word)</div><div class="arr">⬍</div>
+   <div style="background:#EAF3FF">${si('gear')}ซอฟต์แวร์ระบบ (เช่น Windows)</div><div class="arr">⬍</div>
+   <div style="background:#E4F4FF">${si('pc')}ฮาร์ดแวร์</div>
   </div></div>
  <div class="block"><h3>เปรียบเทียบ</h3><div class="grid">
   ${mini('🪟','Windows (ซอฟต์แวร์ระบบ)','ทำงานเบื้องหลังตั้งแต่เปิดเครื่อง จัดการฮาร์ดแวร์ให้ทุกโปรแกรม','#DBEAFE')}
   ${mini('📄','Microsoft Word (ซอฟต์แวร์ประยุกต์)','เปิดเมื่อต้องการพิมพ์เอกสาร ต้องอาศัยระบบปฏิบัติการจึงทำงานได้','#EDE9FE')}
  </div></div>`,
- act:{type:'sort',title:'🎮 กิจกรรม: ลากชื่อโปรแกรมไปจัดกลุ่ม',
+ act:{type:'sort',title:'กิจกรรม: ลากชื่อโปรแกรมไปจัดกลุ่ม',
   hint:'ลากหรือแตะเพื่อจัดกลุ่ม',
   buckets:[['sys','ซอฟต์แวร์ระบบ'],['app','ซอฟต์แวร์ประยุกต์']],
   items:[['Windows','sys'],['Linux','sys'],['Android','sys'],['macOS','sys'],['Microsoft Word','app'],['Google Chrome','app'],['Excel','app'],['เกม Minecraft','app']]}},
@@ -363,12 +414,13 @@ const LESSONS=[
  <div class="block"><h3>ระบบปฏิบัติการ (OS) คืออะไร?</h3>
   <p>ระบบปฏิบัติการ (Operating System: OS) คือซอฟต์แวร์ระบบที่ควบคุมการทำงานของคอมพิวเตอร์ทั้งหมด เป็น <b>ตัวกลาง</b>ระหว่างผู้ใช้ โปรแกรม และฮาร์ดแวร์</p>
   <div class="stack">
-   <div style="background:#FEF3C7">🧑 ผู้ใช้</div><div class="arr">⬍</div>
-   <div style="background:#EDE9FE">📱 โปรแกรมต่างๆ</div><div class="arr">⬍</div>
-   <div class="hl" style="background:var(--blue);color:#fff">🤖 ระบบปฏิบัติการ (อยู่ตรงกลาง)</div><div class="arr">⬍</div>
-   <div style="background:#C7F0D8">🖥️ ฮาร์ดแวร์ (CPU, RAM, ดิสก์, อุปกรณ์)</div>
+   <div style="background:#FFF8E9">${si('user')}ผู้ใช้</div><div class="arr">⬍</div>
+   <div style="background:#F1ECFF">${si('window')}โปรแกรมต่างๆ</div><div class="arr">⬍</div>
+   <div class="hl" style="background:var(--blue);color:#fff">${si('byte')}ระบบปฏิบัติการ (อยู่ตรงกลาง)</div><div class="arr">⬍</div>
+   <div style="background:#E4F4FF">${si('cpu')}ฮาร์ดแวร์ (CPU, RAM, ดิสก์, อุปกรณ์)</div>
   </div></div>
 
+ <div class="block"><h3>OS เป็นศูนย์กลางเชื่อมทุกชิ้นส่วน</h3><div class="fig"><div style="position:relative;max-width:560px;margin:0 auto;aspect-ratio:100/62">${hub()}</div><p style="text-align:center;margin:6px 0 0;font-size:15px;color:var(--muted)">OS อยู่ตรงกลาง คอยส่งข้อมูลให้ CPU, RAM, Storage และอุปกรณ์</p></div></div>
  <div class="block"><h3>ภาพจำลอง CPU กับ RAM</h3><div class="fig">${cpuRam()}</div></div>
  <div class="block"><h3>5 หน้าที่หลัก — กดดูทีละหน้าที่</h3>
   <div class="tabs" role="tablist" id="fnTabs"></div>
@@ -386,23 +438,23 @@ const LESSONS=[
    ['🔄','Process','การจัดการกระบวนการทำงาน','Process คือโปรแกรมที่กำลังทำงาน OS สร้าง หยุดชั่วคราว และสิ้นสุด process รวมถึงจัดการเมื่อโปรแกรมค้าง']
   ];
   const tabs=$('#fnTabs'),pn=$('#fnPanel');
-  F.forEach((f,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=f[0]+' '+f[1];
-   b.onclick=()=>{$$('.tab',tabs).forEach(x=>x.setAttribute('aria-selected',x===b));pn.innerHTML=`<div class="em">${f[0]}</div><h4>${f[2]} (${f[1]} Management)</h4><p>${f[3]}</p>`;};
+  F.forEach((f,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=f[1];
+   b.onclick=()=>{$$('.tab',tabs).forEach(x=>x.setAttribute('aria-selected',x===b));pn.innerHTML=`<div class="ico">${icOf(f[0],72)}</div><div><h4>${f[2]} (${f[1]} Management)</h4><p>${f[3]}</p></div>`;};
    tabs.appendChild(b);if(i===0)b.click();});
   const ram=$('#ram'),cells=[];for(let i=0;i<12;i++){const c=document.createElement('i');ram.appendChild(c);cells.push(c)}
-  const A=[['🌐 เบราว์เซอร์',3,'#38BDF8'],['📝 Word',2,'#8B5CF6'],['🎮 เกม',5,'#FACC15'],['🎵 เพลง',1,'#F472B6']];
+  const A=[['เบราว์เซอร์',3,'#38BDF8'],['Word',2,'#8B5CF6'],['เกม',5,'#FACC15'],['เพลง',1,'#F472B6']];
   const owner=Array(12).fill(-1),msg=$('#ramMsg');
   function paint(){cells.forEach((c,i)=>c.style.background=owner[i]<0?'':A[owner[i]][2]);}
   A.forEach((a,k)=>{const b=document.createElement('button');b.className='app';b.textContent=`${a[0]} (${a[1]} ช่อง)`;
    b.onclick=()=>{
-    if(b.classList.contains('on')){owner.forEach((o,i)=>{if(o===k)owner[i]=-1});b.classList.remove('on');msg.textContent='OS เก็บพื้นที่คืนแล้ว ✔';msg.className='good';}
+    if(b.classList.contains('on')){owner.forEach((o,i)=>{if(o===k)owner[i]=-1});b.classList.remove('on');msg.textContent='OS เก็บพื้นที่คืนแล้ว';msg.className='good';}
     else{const free=owner.map((o,i)=>o<0?i:-1).filter(i=>i>=0);
      if(free.length<a[1]){msg.textContent='RAM เต็ม! OS ต้องให้ปิดโปรแกรมอื่นก่อน จึงจะเปิดโปรแกรมนี้ได้';msg.className='warn';b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);}
      else{free.slice(0,a[1]).forEach(i=>owner[i]=k);b.classList.add('on');msg.textContent=`OS จัดสรร RAM ให้ ${a[1]} ช่อง และไม่ให้ทับกับโปรแกรมอื่น`;msg.className='good';}}
     paint();};
    $('#apps').appendChild(b);});
  },
- act:{type:'quiz',title:'🎮 กิจกรรม: ตอบคำถามหน้าที่ของ OS',qs:[
+ act:{type:'quiz',title:'กิจกรรม: ตอบคำถามหน้าที่ของ OS',qs:[
   ['OS ทำหน้าที่เป็นอะไรระหว่างผู้ใช้กับฮาร์ดแวร์?',['ตัวกลาง','ตัวป้องกันไวรัส','ตัวสำรองข้อมูล'],0,'OS เป็นตัวกลางให้ผู้ใช้และโปรแกรมสั่งงานฮาร์ดแวร์ได้'],
   ['การจัดคิวว่าโปรแกรมไหนได้ใช้ CPU ก่อน เป็นหน้าที่ใด?',['จัดการไฟล์','จัดการหน่วยประมวลผล','จัดการอุปกรณ์'],1,'OS จัดตารางการใช้ CPU ให้ทุกโปรแกรม'],
   ['การสร้าง ลบ และค้นหาไฟล์ เป็นหน้าที่ใด?',['จัดการไฟล์','จัดการหน่วยความจำ','จัดการ CPU'],0,'ระบบไฟล์ถูกดูแลโดยระบบปฏิบัติการ'],
@@ -427,7 +479,7 @@ const LESSONS=[
   <div class="mini" style="background:#1E2A4A;color:#E0F2FE"><div class="em">⌨️</div><h4>CLI</h4><p>พิมพ์คำสั่งเป็นตัวอักษร ใช้คล่องแล้วเร็ว</p><pre style="background:#0F1B3D">C:\\> dir</pre></div>
   ${mini('🖱️','GUI','ใช้เมาส์หรือสัมผัสกดไอคอนและหน้าต่าง เข้าใจง่าย เช่น Windows, Android','#DBEAFE')}
  </div></div>`,
- act:{type:'quiz',title:'🎮 กิจกรรม: เลือกประเภทให้ตรงกับสถานการณ์',qs:[
+ act:{type:'quiz',title:'กิจกรรม: เลือกประเภทให้ตรงกับสถานการณ์',qs:[
   ['ระบบควบคุมถุงลมนิรภัยในรถต้องตอบสนองทันทีทันใด เป็น OS แบบใด?',['Batch','Real-time','CLI'],1,'งานที่ต้องตอบสนองทันเวลาใช้ระบบเวลาจริง'],
   ['เราเปิดเพลงพร้อมกับพิมพ์งานได้ในเครื่องเดียว แสดงว่า OS เป็นแบบใด?',['Multitasking','Single-tasking','Batch'],0,'ทำหลายงานพร้อมกันคือ Multitasking'],
   ['การพิมพ์คำสั่งเป็นข้อความเพื่อสั่งงานเครื่อง เป็นการใช้งานแบบใด?',['GUI','CLI','Real-time'],1,'CLI = Command Line Interface'],
@@ -452,7 +504,7 @@ const LESSONS=[
    <tr><td style="padding:8px">Android</td><td>มือถือ/แท็บเล็ต</td><td>มากับเครื่อง</td><td>เลือกรุ่นได้หลากหลาย</td></tr>
    <tr><td style="padding:8px">iOS</td><td>iPhone/iPad</td><td>มากับเครื่อง</td><td>ปลอดภัย ลื่นไหล</td></tr>
   </table></div></div>`,
- act:{type:'sort',title:'🎮 กิจกรรม: ระบบปฏิบัติการนี้ใช้กับอุปกรณ์ใด?',
+ act:{type:'sort',title:'กิจกรรม: ระบบปฏิบัติการนี้ใช้กับอุปกรณ์ใด?',
   hint:'แตะ OS แล้วแตะกล่องอุปกรณ์',
   buckets:[['pc','คอมพิวเตอร์ 💻'],['mob','มือถือ/แท็บเล็ต 📱']],
   items:[['Windows','pc'],['macOS','pc'],['Linux','pc'],['Android','mob'],['iOS','mob']]}},
@@ -470,7 +522,7 @@ const LESSONS=[
   ${mini('📊','Task Manager','ดูว่าโปรแกรมไหนใช้ CPU/RAM มาก และปิดโปรแกรมที่ค้าง')}
   ${mini('🔍','โปรแกรมตรวจสอบดิสก์','หาและซ่อมข้อผิดพลาดในฮาร์ดดิสก์')}
  </div></div>`,
- act:{type:'quiz',title:'🎮 กิจกรรม: ปัญหานี้ต้องใช้ Utility ตัวไหน?',qs:[
+ act:{type:'quiz',title:'กิจกรรม: ปัญหานี้ต้องใช้ Utility ตัวไหน?',qs:[
   ['ส่งไฟล์รูปหลายร้อยไฟล์ทางอีเมล แต่ไฟล์ใหญ่เกินไป ควรใช้อะไร?',['โปรแกรมบีบอัดไฟล์','โปรแกรมป้องกันไวรัส','Task Manager'],0,'บีบอัดไฟล์ช่วยลดขนาดก่อนส่ง'],
   ['เครื่องช้ามาก โปรแกรมหนึ่งค้าง ควรเปิดอะไรดู?',['Task Manager','โปรแกรมสำรองข้อมูล','โปรแกรมบีบอัด'],0,'Task Manager แสดงการใช้ทรัพยากรและปิดโปรแกรมที่ค้างได้'],
   ['กลัวไฟล์รายงานหายถ้าเครื่องเสีย ควรทำอะไร?',['ล้างไฟล์ขยะ','สำรองข้อมูล','บีบอัดไฟล์'],1,'การสำรองข้อมูลทำให้ได้ไฟล์คืนเมื่อเครื่องมีปัญหา'],
@@ -489,10 +541,10 @@ const LESSONS=[
  </div></div>
  <div class="block"><h3>แยกให้ออก: Utility กับ Application</h3>
   <div class="grid">
-   <div class="mini" style="background:#FEF3C7"><h4>🧰 Utility</h4><p>ดูแลรักษาเครื่อง เป็นซอฟต์แวร์ระบบ</p></div>
-   <div class="mini" style="background:#EDE9FE"><h4>🎨 Application</h4><p>ช่วยผู้ใช้ทำงานเฉพาะอย่าง เป็นซอฟต์แวร์ประยุกต์</p></div>
+   <div class="mini" style="background:#FFF8E9"><h4>Utility</h4><p>ดูแลรักษาเครื่อง เป็นซอฟต์แวร์ระบบ</p></div>
+   <div class="mini" style="background:#F1ECFF"><h4>Application</h4><p>ช่วยผู้ใช้ทำงานเฉพาะอย่าง เป็นซอฟต์แวร์ประยุกต์</p></div>
   </div></div>`,
- act:{type:'sort',title:'🎮 กิจกรรม: Utility หรือ Application?',
+ act:{type:'sort',title:'กิจกรรม: Utility หรือ Application?',
   hint:'แตะโปรแกรม แล้วแตะกลุ่มที่ใช่',
   buckets:[['u','Utility 🧰'],['a','Application 🎨']],
   items:[['โปรแกรมป้องกันไวรัส','u'],['7-Zip','u'],['Task Manager','u'],['โปรแกรมสำรองข้อมูล','u'],['Microsoft Excel','a'],['Google Chrome','a'],['CapCut','a'],['เครื่องเล่นเพลง','a']]}},
@@ -511,7 +563,7 @@ const LESSONS=[
    ${mini('🧰','Utility','ดูแลรักษาและเพิ่มประสิทธิภาพเครื่อง','#FEF3C7')}
    ${mini('🎨','Application','โปรแกรมที่ผู้ใช้เปิดทำงานเฉพาะอย่าง','#EDE9FE')}
   </div></div></div>`,
- act:{type:'quiz',final:true,title:'🎮 แบบทดสอบท้ายบท (5 ข้อ)',qs:[
+ act:{type:'quiz',final:true,title:'แบบทดสอบท้ายบท (5 ข้อ)',qs:[
   ['ภาษาใดที่คอมพิวเตอร์เข้าใจโดยตรงโดยไม่ต้องแปล?',['Python','ภาษาเครื่อง','Java'],1,'ภาษาเครื่องคือ 0 และ 1'],
   ['ข้อใดเป็นซอฟต์แวร์ระบบ?',['Microsoft Word','Windows','Google Chrome'],1,'Windows เป็นระบบปฏิบัติการซึ่งอยู่ในซอฟต์แวร์ระบบ'],
   ['ระบบปฏิบัติการอยู่ตำแหน่งใดเมื่อเทียบกับผู้ใช้และฮาร์ดแวร์?',['ตัวกลางระหว่างกัน','อยู่ใต้ฮาร์ดแวร์','อยู่เหนือผู้ใช้'],0,'OS เป็นตัวกลางระหว่างผู้ใช้ โปรแกรม และฮาร์ดแวร์'],
@@ -527,47 +579,36 @@ function mark(i){done.add(i);save();refresh();}
 function refresh(){
   const n=done.size;$('#pbar').style.width=(n/9*100)+'%';$('#ptxt').textContent=n+' / 9 บท';
   $$('.lcard').forEach((c,i)=>c.classList.toggle('done',done.has(i)));
-  const tr=$('#trophy');if(tr)tr.style.display=n===9?'block':'none';
+  const tr=$('#trophy');if(tr)tr.style.display=n===9?'flex':'none';
 }
 
 /* ---------- plan cards ---------- */
 function heroScene(){
-  const fl=(t,l,tp,w,bg,c,d)=>`<div class="fl" style="left:${l}%;top:${tp}%;width:${w}%;aspect-ratio:1;background:${bg};color:${c};font-size:clamp(18px,3.4vw,34px);animation-delay:${d}s">${t}</div>`;
-  return `<svg class="bg" viewBox="0 0 430 410" aria-hidden="true">
-   <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
-   <circle cx="215" cy="215" r="185" fill="url(#g1)"/><circle cx="215" cy="215" r="150" fill="#fff" opacity=".28"/>
-   <g fill="#FACC15"><path d="M60 60l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"/><path d="M370 330l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></g>
-   <rect x="40" y="250" width="120" height="84" rx="12" fill="#1E2A4A"/><rect x="48" y="258" width="104" height="62" rx="8" fill="#0F1B3D"/>
-   <text x="100" y="296" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#38BDF8">1010</text>
-   <rect x="86" y="334" width="28" height="12" fill="#2563EB"/><rect x="66" y="344" width="68" height="9" rx="4" fill="#8B5CF6"/>
-  </svg>
-  ${fl('0','72','8','17','#FACC15','#3B2F00',0)}${fl('1','8','14','14','#fff','#2563EB',.8)}${fl('OS','78','46','19','#2563EB','#fff',.4)}${fl('💾','4','52','15','#fff','#8B5CF6',1.2)}
-  <div class="rb">${robot(240)}</div>`;
+  return `<div class="blob"></div>${it('pc',64,2,22)}${it('cpu',20,4,2,0,1)}${it('cloud',22,74,2,1.1,1)}${it('folder',20,0,66,.6,1)}${it('tag:0:cYel',13,50,0,.3,1)}${it('tag:1:cLav',12,86,40,.9,1)}<span class="it" style="left:54%;top:26%;width:46%">${byte('100%')}</span>`;
 }
-$('#heroArt').innerHTML=heroScene();
+$('#heroArt').innerHTML=heroScene();fillIc();
 $('#lessons').innerHTML=LESSONS.map((l,i)=>`<button class="lcard" data-i="${i}"><span class="no">${i+1}</span><span class="tick">เรียนแล้ว ✓</span>
-  <div class="pic" style="background:radial-gradient(circle at 70% 20%,#fff8,transparent 60%),${l.c}"><span class="bub">${l.em}</span></div><div class="tx"><h3>${l.t}</h3><div class="min">⏱️ ${l.min} นาที</div></div></button>`).join('');
+  <div class="pic">${icOf(l.em,96)}</div><div class="tx"><h3>${l.t}</h3><div class="min">${l.min} นาที</div></div></button>`).join('');
 $$('.lcard').forEach(c=>c.onclick=()=>show(+c.dataset.i));
-$$('.poll button').forEach(b=>b.onclick=()=>{$('#pollOut').textContent='🤖 '+b.dataset.a});
+$$('.poll button').forEach(b=>b.onclick=()=>{$('#pollOut').textContent='BYTE: '+b.dataset.a});
 $('#startBtn').onclick=()=>{let i=[...Array(9).keys()].find(k=>!done.has(k));show(i===undefined?0:i)};
 
 /* ---------- lesson view ---------- */
 let cur=0;
-const GRAD=['#2563EB,#38BDF8','#8B5CF6,#2563EB','#0EA5E9,#8B5CF6','#2563EB,#8B5CF6','#8B5CF6,#38BDF8'];
-const SYM=['0 1 0 1','HW + SW','SYS | APP','OS','CLI · GUI','Win · Mac · Linux','Utility','Application','สรุป'];
 function show(i){
   cur=i;const l=LESSONS[i];
   $('#lesson').style.display='block';
   $('#lbody').innerHTML=`
-   <div class="banner" style="background:linear-gradient(135deg,${GRAD[i%GRAD.length]})">
-     <div class="bi">${l.em}</div>
-     <div><span class="num">บทที่ ${i+1}</span><h2>${l.t}</h2><span class="min">⏱️ ${l.min} นาที</span></div>
-     <div class="bx"><span class="sym">${SYM[i]}</span>${robot(96,i===3?'think':'happy')}</div>
+   <div class="banner v${i%3}">
+     <div class="bi">${icOf(l.em,84)}</div>
+     <div><span class="num">บทที่ ${i+1}</span><h2>${l.t}</h2><span class="min">${l.min} นาที</span></div>
+     <div class="bx">${SCENES[i]()}<span class="it" style="left:62%;top:-8%;width:36%">${byte('100%')}</span></div>
    </div>
-   ${bubbleTip(l.tip,i===3?'think':'happy')}
-   ${l.body()}
+   ${bubbleTip(l.tip)}
+   <div class="kw"><b>คำศัพท์สำคัญ: ${KW[i][0]}</b> — ${KW[i][1]}</div>
+      ${ei(l.body())}
    <div class="act" id="act"></div>
-   <div class="trophy" id="trophy">🎉 เก่งมาก! เรียนครบทั้ง 9 บทแล้ว 🏆</div>
+   <div class="trophy" id="trophy">${byte(90)}<div>เก่งมาก! เรียนครบทั้ง 9 บทแล้ว<br><small>BYTE ภูมิใจในตัวคุณ</small></div></div>
    <div class="nav">
      <button class="btn ghost" ${i===0?'disabled':''} id="prev">◀ บทก่อนหน้า</button>
      <button class="btn alt" id="plan2">กลับไปแผนการเรียน</button>
@@ -575,7 +616,7 @@ function show(i){
    </div>`;
   $('#prev').onclick=()=>show(i-1);$('#next').onclick=()=>show(i+1);
   $('#plan2').onclick=()=>$('#plan').scrollIntoView();
-  if(l.init)l.init();
+  if(l.init)l.init();fillIc();
   l.act.type==='sort'?sortAct(l.act,i):quizAct(l.act,i);
   refresh();
   $('#lesson').scrollIntoView();
@@ -585,7 +626,7 @@ function show(i){
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function sortAct(a,idx){
   const root=$('#act');
-  root.innerHTML=`<h3>${a.title}</h3><p>${a.hint}</p><div class="pool" id="pool"></div><div class="fb" id="fb" aria-live="polite"></div><div class="bk" id="bk"></div><div style="margin-top:14px"><button class="btn ghost" id="reset" style="padding:8px 22px;font-size:16px">เริ่มใหม่</button></div>`;
+  root.innerHTML=`${mission(a.title)}<p>${a.hint}</p><div class="pool" id="pool"></div><div class="fb" id="fb" aria-live="polite"></div><div class="bk" id="bk"></div><div style="margin-top:14px"><button class="btn ghost" id="reset" style="padding:8px 22px;font-size:16px">เริ่มใหม่</button></div>`;
   let sel=null,placed=0,wrong=0;
   const pool=$('#pool'),fb=$('#fb'),bk=$('#bk');
   const names=Object.fromEntries(a.buckets);
@@ -598,9 +639,9 @@ function sortAct(a,idx){
    c.ondragstart=e=>e.dataTransfer.setData('text',k);pool.appendChild(c);});
   function attempt(c,id){
     const bucket=$('.bucket[data-id="'+id+'"]',bk);
-    if(c.dataset.b===id){const s=document.createElement('span');s.className='got';s.textContent=c.textContent;bucket.appendChild(s);c.remove();sel=null;placed++;fb.textContent='ถูกต้อง! 👏';fb.className='fb good';
-      if(placed===a.items.length){const sc=Math.max(0,a.items.length-wrong);fb.textContent=`🎉 เสร็จแล้ว! วางผิด ${wrong} ครั้ง — บทนี้ผ่านแล้ว`;mark(idx);}}
-    else{wrong++;fb.textContent='ยังไม่ใช่ ลองกล่องอื่นดู 🤔';fb.className='fb warn';bucket.classList.add('shake');setTimeout(()=>bucket.classList.remove('shake'),400);}
+    if(c.dataset.b===id){const s=document.createElement('span');s.className='got';s.textContent=c.textContent;bucket.appendChild(s);c.remove();sel=null;placed++;fb.textContent='ถูกต้อง!';fb.className='fb good';
+      if(placed===a.items.length){const sc=Math.max(0,a.items.length-wrong);fb.textContent=`เสร็จแล้ว! วางผิด ${wrong} ครั้ง — บทนี้ผ่านแล้ว`;mark(idx);}}
+    else{wrong++;fb.textContent='ยังไม่ใช่ ลองกล่องอื่นดู';fb.className='fb warn';bucket.classList.add('shake');setTimeout(()=>bucket.classList.remove('shake'),400);}
   }
   $('#reset').onclick=()=>sortAct(a,idx);
 }
@@ -608,11 +649,11 @@ function sortAct(a,idx){
 /* ---------- quiz activity ---------- */
 function quizAct(a,idx){
   const root=$('#act');let answered=0,right=0;
-  root.innerHTML=`<h3>${a.title}</h3>`+a.qs.map((q,qi)=>`<div class="q" data-q="${qi}"><p>${qi+1}. ${q[0]}</p>${q[1].map((o,oi)=>`<button class="opt" data-o="${oi}">${o}</button>`).join('')}<div class="why">💡 ${q[3]}</div></div>`).join('')+`<div class="score" id="score" aria-live="polite"></div><button class="btn ghost" id="reset" style="padding:8px 22px;font-size:16px;margin-top:10px">ทำใหม่</button>`;
+  root.innerHTML=`${mission(a.title)}`+a.qs.map((q,qi)=>`<div class="q" data-q="${qi}"><p>${qi+1}. ${q[0]}</p>${q[1].map((o,oi)=>`<button class="opt" data-o="${oi}">${o}</button>`).join('')}<div class="why">${q[3]}</div></div>`).join('')+`<div class="score" id="score" aria-live="polite"></div><button class="btn ghost" id="reset" style="padding:8px 22px;font-size:16px;margin-top:10px">ทำใหม่</button>`;
   $$('.q',root).forEach(box=>{const q=a.qs[+box.dataset.q];let ok=false;
     $$('.opt',box).forEach(b=>b.onclick=()=>{if(ok)return;const o=+b.dataset.o;
       if(o===q[2]){ok=true;b.classList.add('right');$('.why',box).style.display='block';answered++;if(!box.dataset.miss)right++;
-        if(answered===a.qs.length){$('#score').textContent=`🎉 ได้ ${right} / ${a.qs.length} คะแนน (ตอบถูกในครั้งแรก)`;mark(idx);}}
+        if(answered===a.qs.length){$('#score').textContent=`ได้ ${right} / ${a.qs.length} คะแนน (ตอบถูกในครั้งแรก)`;mark(idx);}}
       else{b.classList.add('wrong');box.dataset.miss=1;}});});
   $('#reset').onclick=()=>quizAct(a,idx);
 }
