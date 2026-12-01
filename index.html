@@ -92,7 +92,8 @@ section{padding:44px 0}
 .banner .num{background:var(--yellow);color:var(--ink);font-family:'Prompt','Sarabun',sans-serif;font-weight:700;border-radius:99px;padding:0 14px;display:inline-block;margin-bottom:6px;font-size:14px;box-shadow:inset 0 2px 3px #fff,0 4px 8px rgba(240,196,94,.5)}
 .banner h2{font-size:clamp(24px,3.6vw,34px)}
 .banner .min{background:#fff;border-radius:99px;padding:0 14px;font-weight:700;font-size:14px;margin-top:8px;display:inline-block;box-shadow:var(--clay)}
-.banner .bx{margin-left:auto;position:relative;width:300px;height:170px;flex:none}
+.banner .bx{margin-left:auto;position:relative;width:380px;height:180px;flex:none}
+.banner .sc{position:absolute;left:24%;top:0;width:76%;height:100%}
 .banner .bx .it{position:absolute}
 .tip{display:flex;gap:14px;align-items:center;background:#fff;border-radius:var(--r);padding:12px 20px 12px 12px;margin:22px 0 14px;box-shadow:var(--clay)}
 .tip svg{flex:none}
@@ -308,14 +309,17 @@ const it=(spec,s,x,y,d,fl)=>`<span class="it${fl?' fl':''}" style="left:${x}%;to
 
 /* scenes for each lesson banner (illustrations explain the topic) */
 function hub(){
- return `<svg viewBox="0 0 100 62" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="#A8D8FF" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"><line x1="50" y1="31" x2="17" y2="14"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line><line x1="50" y1="31" x2="83" y2="14"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line><line x1="50" y1="31" x2="17" y2="50"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line><line x1="50" y1="31" x2="83" y2="50"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line></g></svg>`
- +it('cpu',24,5,0)+it('ram',24,71,0)+it('disk',24,5,38)+it('mouse',22,72,38)+it('tag:OS:cBlue',30,35,22);
+ /* พิกัดทั้งหมดอยู่ในหน่วย viewBox 100x62 (ความกว้าง=100) เพื่อให้เส้นตรงกับไอคอนพอดี */
+ const P=(spec,w,x,y)=>`<span class="it" style="left:${x}%;top:${y/.62}%;width:${w}%">${ic(spec,'100%')}</span>`;
+ const C=[[17,12],[83,12],[17,50],[83,50]];
+ return `<svg viewBox="0 0 100 62" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="#8FCBFA" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round">${C.map(c=>`<line x1="50" y1="31" x2="${c[0]}" y2="${c[1]}"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line>`).join('')}</g></svg>`
+ +P('cpu',24,5,0)+P('ram',24,71,0)+P('disk',24,5,38)+P('mouse',22,72,39)+P('tag:OS:cBlue',30,35,16);
 }
 const SCENES=[
  ()=>it('pc',50,25,18)+it('tag:0:cYel',20,2,4,0,1)+it('tag:1:cLav',20,78,0,.8,1)+it('tag:1:cSky',17,82,60,.4,1)+it('tag:0:cLav',17,0,62,1.2,1),
  ()=>it('pc',46,26,20)+it('cpu',24,0,6,0,1)+it('window',28,74,48,.7,1),
  ()=>it('gear',34,6,16,0,1)+it('window',42,46,28,.6,1),
- hub,
+ ()=>`<div style="position:relative;width:100%;aspect-ratio:100/62">${hub()}</div>`,
  ()=>it('terminal',40,6,24)+it('window',40,54,24,.5,1),
  ()=>it('pc',38,2,26)+it('phone',27,42,18,.5,1)+it('tag:OS:cLav',24,74,40,.9,1),
  ()=>it('shield',32,4,26,0,1)+it('zip',30,36,36,.6)+it('cloud',32,66,10,.3,1),
@@ -602,7 +606,7 @@ function show(i){
    <div class="banner v${i%3}">
      <div class="bi">${icOf(l.em,84)}</div>
      <div><span class="num">บทที่ ${i+1}</span><h2>${l.t}</h2><span class="min">${l.min} นาที</span></div>
-     <div class="bx">${SCENES[i]()}<span class="it" style="left:62%;top:-8%;width:36%">${byte('100%')}</span></div>
+     <div class="bx"><span class="it" style="left:0;top:8%;width:21%">${byte('100%')}</span><div class="sc">${SCENES[i]()}</div></div>
    </div>
    ${bubbleTip(l.tip)}
    <div class="kw"><b>คำศัพท์สำคัญ: ${KW[i][0]}</b> — ${KW[i][1]}</div>
