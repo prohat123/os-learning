@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หลักการทำงานของโปรแกรมระบบปฏิบัติการ | 21910-2001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <b data-ic="byte" data-s="34">BYTE · OS Learning</b>
+  <div class="bar" role="progressbar" aria-label="ความคืบหน้า"><i id="pbar"></i></div>
+  <span id="ptxt">0 / 9 บท</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1><span>หลักการทำงานของ</span><br><span class="acc">โปรแกรมระบบปฏิบัติการ</span></h1>
+    <p class="sub">มาเรียนรู้กันว่าเบื้องหลังคอมพิวเตอร์ทำงานอย่างไร!</p>
+    <div class="chips">
+      <span class="chip" data-ic="gear" data-s="30">120 นาที</span>
+      <span class="chip" data-ic="folder" data-s="30">9 บทเรียน</span>
+      <span class="chip" data-ic="game" data-s="30">มีกิจกรรมทุกบท</span>
+    </div>
+    <button class="btn" id="startBtn">เริ่มเรียนรู้</button>
+    <p style="margin-top:16px;font-size:15px;color:var(--muted)">วิชา 21910-2001 ระบบปฏิบัติการคอมพิวเตอร์ · ปวช.1</p>
+  </div>
+  <div class="hero-art">
+    <div class="scene" id="heroArt"></div>
+  </div>
+</div></header>
+
+<section id="plan"><div class="wrap">
+  <div class="sec-h"><h2>แผนการเรียนรู้</h2><p>เลือกบทเรียนได้เลย หรือเรียนไล่ไปตามลำดับ</p></div>
+  <div class="intro">
+    <div data-ic="bulb" data-s="64"></div>
+    <div style="flex:1;min-width:220px"><div class="pf">กิจกรรมนำเข้า (5 นาที)</div>ถ้าคอมพิวเตอร์ไม่มีระบบปฏิบัติการ จะเกิดอะไรขึ้น?</div>
+    <div class="poll">
+      <button data-a="หน้าจอดำสนิท ไม่รู้จะสั่งอะไรเลย!">เปิดไม่ติด</button>
+      <button data-a="ใกล้เคียง! เครื่องเปิดได้ แต่ไม่มีใครจัดการเมาส์ คีย์บอร์ด และจอภาพให้">ใช้ได้ปกติ</button>
+      <button data-a="ถูกครึ่งหนึ่ง! ไม่มีโปรแกรมไหนทำงานได้ถ้าไม่มี OS คอยดูแลฮาร์ดแวร์">เปิดโปรแกรมไม่ได้</button>
+    </div>
+    <div id="pollOut" aria-live="polite"></div>
+  </div>
+  <div class="grid" id="lessons"></div>
+  <p class="time">เวลารวม 120 นาที = กิจกรรมนำเข้า 5 นาที + 9 บทเรียน 115 นาที (รวมช่วงเปลี่ยนผ่านระหว่างบทแล้ว)</p>
+</div></section>
+
+<main id="lesson"><div class="wrap" id="lbody"></div></main>
+
+<footer>สื่อการเรียนรู้ รายวิชา 21910-2001 ระบบปฏิบัติการคอมพิวเตอร์ · ภาพประกอบเป็นการ์ตูนต้นแบบสำหรับการเรียนการสอน</footer>
+
+<script src="js/art.js"></script>
+<script src="data/lessons/lesson1.js"></script>
+<script src="data/lessons/lesson2.js"></script>
+<script src="data/lessons/lesson3.js"></script>
+<script src="data/lessons/lesson4.js"></script>
+<script src="data/lessons/lesson5.js"></script>
+<script src="data/lessons/lesson6.js"></script>
+<script src="data/lessons/lesson7.js"></script>
+<script src="data/lessons/lesson8.js"></script>
+<script src="data/lessons/lesson9.js"></script>
+<script src="js/config.js"></script>
+<script src="data/teacher/teacher1.js"></script>
+<script src="data/teacher/teacher2.js"></script>
+<script src="data/teacher/teacher3.js"></script>
+<script src="data/teacher/teacher4.js"></script>
+<script src="data/teacher/teacher5.js"></script>
+<script src="data/teacher/teacher6.js"></script>
+<script src="data/teacher/teacher7.js"></script>
+<script src="data/teacher/teacher8.js"></script>
+<script src="data/teacher/teacher9.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
