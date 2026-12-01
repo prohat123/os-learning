@@ -89,6 +89,7 @@ section{padding:44px 0}
 .banner{position:relative;border-radius:34px;padding:22px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:var(--clay);background:var(--lblue)}
 .banner.v1{background:#F1ECFF}.banner.v2{background:var(--cream)}
 .banner .bi{flex:none}
+.banner .bt{flex:1 1 260px;min-width:0}
 .banner .num{background:var(--yellow);color:var(--ink);font-family:'Prompt','Sarabun',sans-serif;font-weight:700;border-radius:99px;padding:0 14px;display:inline-block;margin-bottom:6px;font-size:14px;box-shadow:inset 0 2px 3px #fff,0 4px 8px rgba(240,196,94,.5)}
 .banner h2{font-size:clamp(24px,3.6vw,34px)}
 .banner .min{background:#fff;border-radius:99px;padding:0 14px;font-weight:700;font-size:14px;margin-top:8px;display:inline-block;box-shadow:var(--clay)}
@@ -309,11 +310,13 @@ const it=(spec,s,x,y,d,fl)=>`<span class="it${fl?' fl':''}" style="left:${x}%;to
 
 /* scenes for each lesson banner (illustrations explain the topic) */
 function hub(){
- /* พิกัดทั้งหมดอยู่ในหน่วย viewBox 100x62 (ความกว้าง=100) เพื่อให้เส้นตรงกับไอคอนพอดี */
- const P=(spec,w,x,y)=>`<span class="it" style="left:${x}%;top:${y/.62}%;width:${w}%">${ic(spec,'100%')}</span>`;
- const C=[[17,12],[83,12],[17,50],[83,50]];
- return `<svg viewBox="0 0 100 62" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g stroke="#8FCBFA" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round">${C.map(c=>`<line x1="50" y1="31" x2="${c[0]}" y2="${c[1]}"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line>`).join('')}</g></svg>`
- +P('cpu',24,5,0)+P('ram',24,71,0)+P('disk',24,5,38)+P('mouse',22,72,39)+P('tag:OS:cBlue',30,35,16);
+ /* วาดทุกอย่างใน SVG เดียว: ปลายเส้นคำนวณจากตำแหน่งไอคอนโดยตรง จึงตรงกันทุกขนาดจอ */
+ const N=(spec,x,y,w)=>ic(spec,w).replace('<svg ',`<svg x="${x}" y="${y}" `);
+ const OS={s:'tag:OS:cBlue',x:35,y:16,w:30};
+ const T=[{s:'cpu',x:5,y:0,w:24},{s:'ram',x:71,y:0,w:24},{s:'disk',x:5,y:38,w:24},{s:'mouse',x:72,y:39,w:22}];
+ const cx=o=>o.x+o.w/2,cy=o=>o.y+o.w/2;
+ const lines=T.map(o=>`<line x1="${cx(OS)}" y1="${cy(OS)}" x2="${cx(o)}" y2="${cy(o)}"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/></line>`).join('');
+ return `<svg viewBox="0 0 100 62" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="OS อยู่ตรงกลางเชื่อมต่อ CPU, RAM, Storage และเมาส์"><g stroke="#8FCBFA" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round">${lines}</g>${T.map(o=>N(o.s,o.x,o.y,o.w)).join('')}${N(OS.s,OS.x,OS.y,OS.w)}</svg>`;
 }
 const SCENES=[
  ()=>it('pc',50,25,18)+it('tag:0:cYel',20,2,4,0,1)+it('tag:1:cLav',20,78,0,.8,1)+it('tag:1:cSky',17,82,60,.4,1)+it('tag:0:cLav',17,0,62,1.2,1),
@@ -605,7 +608,7 @@ function show(i){
   $('#lbody').innerHTML=`
    <div class="banner v${i%3}">
      <div class="bi">${icOf(l.em,84)}</div>
-     <div><span class="num">บทที่ ${i+1}</span><h2>${l.t}</h2><span class="min">${l.min} นาที</span></div>
+     <div class="bt"><span class="num">บทที่ ${i+1}</span><h2>${l.t}</h2><span class="min">${l.min} นาที</span></div>
      <div class="bx"><span class="it" style="left:0;top:8%;width:21%">${byte('100%')}</span><div class="sc">${SCENES[i]()}</div></div>
    </div>
    ${bubbleTip(l.tip)}
