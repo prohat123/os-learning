@@ -17,8 +17,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Sarabun',sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--bg)}
-h1,h2,h3,h4,.pf{font-family:'Prompt',sans-serif;line-height:1.3;margin:0}
+body{margin:0;font-family:'Sarabun',sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--bg) radial-gradient(#cfe3fa 1.4px,transparent 1.5px) 0 0/26px 26px}
+h1,h2,h3,h4,.pf{font-family:'Prompt','Sarabun',sans-serif,sans-serif;line-height:1.3;margin:0}
 p{margin:0 0 .6em}
 button{font-family:inherit;font-size:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--violet);outline-offset:2px}
@@ -27,7 +27,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(37,99,235,.1)}
 .top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
-.top b{font-family:'Prompt';font-size:16px;color:var(--blue);white-space:nowrap}
+.top b{font-family:'Prompt','Sarabun',sans-serif;font-size:16px;color:var(--blue);white-space:nowrap}
 .bar{flex:1;height:12px;background:#DCEBFA;border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--violet));border-radius:99px;transition:width .6s}
 .top span{font-size:15px;color:var(--muted);white-space:nowrap}
@@ -35,11 +35,12 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 /* hero */
 .hero{background:linear-gradient(160deg,#DDEEFF 0%,#EDE9FE 100%);padding:40px 0 56px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.hero h1{font-size:clamp(30px,5vw,52px);color:var(--blue);font-weight:700}
+.hero h1{font-size:clamp(23px,4.4vw,44px);color:var(--blue);font-weight:700;text-shadow:0 3px 0 #fff}
+.hero h1 span{white-space:nowrap}
 .hero .sub{font-size:21px;margin:14px 0 22px;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
 .chip{background:#fff;border-radius:99px;padding:6px 16px;box-shadow:var(--shadow);font-weight:700;font-size:16px}
-.btn{border:0;border-radius:99px;padding:14px 32px;font-family:'Prompt';font-weight:600;font-size:19px;background:var(--yellow);color:#3B2F00;box-shadow:0 6px 0 #CA9F00;transition:transform .15s,box-shadow .15s}
+.btn{border:0;border-radius:99px;padding:14px 32px;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:19px;background:var(--yellow);color:#3B2F00;box-shadow:0 6px 0 #CA9F00;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #CA9F00}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #CA9F00}
 .btn.alt{background:var(--blue);color:#fff;box-shadow:0 6px 0 #1B47B0}
@@ -69,9 +70,9 @@ section{padding:48px 0}
 #pollOut{width:100%;font-weight:700;color:var(--violet)}
 .lcard{position:relative;border:0;text-align:left;background:#fff;border-radius:var(--r);padding:0;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
 .lcard:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 16px 36px rgba(37,99,235,.2)}
-.lcard .pic{height:110px;display:grid;place-items:center;font-size:56px}
+.lcard .pic{height:132px;display:grid;place-items:center}
 .lcard .tx{padding:14px 18px 18px}
-.lcard .no{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--blue);font-family:'Prompt';font-weight:700;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.lcard .no{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--blue);font-family:'Prompt','Sarabun',sans-serif;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .lcard h3{font-size:18px;margin-bottom:4px;color:var(--ink)}
 .lcard .min{font-size:15px;color:var(--muted)}
 .lcard .tick{position:absolute;top:10px;right:10px;background:var(--ok);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:700;display:none}
@@ -81,7 +82,7 @@ section{padding:48px 0}
 /* lesson */
 #lesson{display:none;background:#fff;padding:36px 0 56px;border-top:6px solid var(--sky)}
 .lhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
-.lhead .num{background:var(--violet);color:#fff;font-family:'Prompt';font-weight:700;border-radius:14px;padding:2px 14px}
+.lhead .num{background:var(--violet);color:#fff;font-family:'Prompt','Sarabun',sans-serif;font-weight:700;border-radius:14px;padding:2px 14px}
 .lhead h2{font-size:clamp(24px,4vw,34px);color:var(--blue)}
 .lhead .min{margin-left:auto;background:#FFF3B0;border-radius:99px;padding:2px 14px;font-weight:700;font-size:16px}
 .tip{display:flex;gap:14px;align-items:center;background:#F3EEFF;border-radius:var(--r);padding:12px 18px;margin:16px 0 22px}
@@ -99,7 +100,7 @@ pre{margin:8px 0 0;background:#1E2A4A;color:#E0F2FE;border-radius:14px;padding:1
 .ladder div{padding:14px 8px;font-size:16px}
 .ladder .a{background:#C7F0D8}.ladder .b{background:#FEF3C7}.ladder .c{background:#FBD5D5}
 .stack{display:flex;flex-direction:column;gap:6px;align-items:center;max-width:520px;margin:0 auto}
-.stack div{width:100%;text-align:center;padding:12px;border-radius:16px;font-weight:700;font-family:'Prompt'}
+.stack div{width:100%;text-align:center;padding:12px;border-radius:16px;font-weight:700;font-family:'Prompt','Sarabun',sans-serif}
 .stack .arr{width:auto;padding:0;color:var(--muted);font-size:20px;background:none!important}
 .hl{box-shadow:0 0 0 4px var(--yellow)}
 
@@ -139,17 +140,43 @@ pre{margin:8px 0 0;background:#1E2A4A;color:#E0F2FE;border-radius:14px;padding:1
 .opt.right{background:#DCFCE7;border-color:var(--ok)}
 .opt.wrong{background:#FEE2E2;border-color:var(--bad)}
 .why{font-size:16px;color:var(--muted);margin-top:4px;display:none}
-.score{font-family:'Prompt';font-size:22px;font-weight:600;color:var(--blue);margin-top:10px}
+.score{font-family:'Prompt','Sarabun',sans-serif;font-size:22px;font-weight:600;color:var(--blue);margin-top:10px}
 
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
-.trophy{text-align:center;padding:20px;border-radius:var(--r);background:#FFF3B0;margin-top:20px;display:none;font-family:'Prompt';font-size:22px}
+.trophy{text-align:center;padding:20px;border-radius:var(--r);background:#FFF3B0;margin-top:20px;display:none;font-family:'Prompt','Sarabun',sans-serif;font-size:22px}
 footer{text-align:center;padding:26px 20px;color:var(--muted);font-size:15px}
 
+
+.scene{position:relative;width:min(100%,430px);aspect-ratio:1/.95;margin:0 auto}
+.scene>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.scene .rb{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:48%}
+.scene .rb svg{width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(37,99,235,.3))}
+.fl{position:absolute;font-family:'Prompt','Sarabun',sans-serif;font-weight:700;border-radius:16px;display:grid;place-items:center;box-shadow:0 8px 0 rgba(30,42,74,.15);animation:float 3.4s ease-in-out infinite}
+.banner{position:relative;overflow:hidden;border-radius:30px;padding:26px 28px;color:#fff;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 14px 34px rgba(37,99,235,.25)}
+.banner:before,.banner:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.banner:before{width:220px;height:220px;right:-50px;top:-80px}.banner:after{width:120px;height:120px;left:40%;bottom:-60px}
+.banner>*{position:relative;z-index:1}
+.banner .bi{width:88px;height:88px;border-radius:26px;background:#fff;display:grid;place-items:center;font-size:48px;box-shadow:0 8px 0 rgba(0,0,0,.18);transform:rotate(-6deg)}
+.banner h2{font-size:clamp(22px,4vw,34px);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.banner .num{background:var(--yellow);color:#3B2F00;font-family:'Prompt','Sarabun',sans-serif;font-weight:700;border-radius:99px;padding:0 14px;display:inline-block;margin-bottom:4px}
+.banner .min{background:rgba(255,255,255,.25);border-radius:99px;padding:2px 14px;font-weight:700;font-size:16px;margin-top:6px;display:inline-block}
+.banner .bx{margin-left:auto;display:flex;align-items:flex-end;gap:10px}
+.banner .sym{font-family:'Prompt','Sarabun',sans-serif;font-weight:700;font-size:26px;background:rgba(255,255,255,.22);border-radius:18px;padding:6px 16px;margin-bottom:60px}
+.bub{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fff;font-size:44px;box-shadow:0 8px 0 rgba(30,42,74,.12);transition:transform .25s}
+.lcard:hover .bub{transform:scale(1.12) rotate(-8deg)}
+.block h3{display:inline-block;border-left:8px solid var(--violet);padding:0 16px 0 12px;background:linear-gradient(90deg,#EDE9FE,transparent);border-radius:6px}
+.mini .em{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:#fff;box-shadow:0 5px 0 rgba(37,99,235,.18);margin-bottom:8px;transform:rotate(-4deg);line-height:1}
+.stack div:not(.arr){box-shadow:0 7px 0 rgba(30,42,74,.14);font-size:19px}
+.stack .arr{animation:bob 1.3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.fig{background:#fff;border-radius:24px;padding:10px;box-shadow:var(--shadow);text-align:center}
+.fig svg{max-width:100%;height:auto}
 @media(max-width:760px){
   body{font-size:17px}
   .hero .wrap{grid-template-columns:1fr;text-align:center}
   .chips{justify-content:center}
   .hero-art{order:-1}
+  .banner .bx{display:none}
   .top span{display:none}
   .ram{grid-template-columns:repeat(6,1fr)}
   .lhead .min{margin-left:0}
@@ -167,7 +194,7 @@ footer{text-align:center;padding:26px 20px;color:var(--muted);font-size:15px}
 
 <header class="hero"><div class="wrap">
   <div>
-    <h1>หลักการทำงานของ<br>โปรแกรมระบบปฏิบัติการ</h1>
+    <h1><span>หลักการทำงานของ</span><br><span>โปรแกรมระบบปฏิบัติการ</span></h1>
     <p class="sub">มาเรียนรู้กันว่าเบื้องหลังคอมพิวเตอร์ทำงานอย่างไร!</p>
     <div class="chips">
       <span class="chip">⏱️ 120 นาที</span>
@@ -178,8 +205,7 @@ footer{text-align:center;padding:26px 20px;color:var(--muted);font-size:15px}
     <p style="margin-top:16px;font-size:15px;color:var(--muted)">วิชา 21910-2001 ระบบปฏิบัติการคอมพิวเตอร์ · ปวช.1</p>
   </div>
   <div class="hero-art">
-    <div class="bubble">สวัสดี! เรียนด้วยกันนะ 👋</div>
-    <div class="float" id="heroArt"></div>
+    <div class="scene" id="heroArt"></div>
   </div>
 </div></header>
 
@@ -237,6 +263,21 @@ function pcArt(w=300,txt='0 1 0 1'){
   <rect x="130" y="180" width="40" height="30" fill="#38BDF8"/><rect x="90" y="208" width="120" height="14" rx="7" fill="#8B5CF6"/>
   </svg>`;
 }
+function cpuRam(){
+ const pins=(x,y,vert)=>Array.from({length:8},(_,k)=>vert?`<rect x="${x+k*14}" y="${y}" width="6" height="12" rx="2" fill="#FACC15"/>`:`<rect x="${x}" y="${y+k*14}" width="12" height="6" rx="2" fill="#FACC15"/>`).join('');
+ return `<svg viewBox="0 0 620 230" width="620" role="img" aria-label="ภาพการ์ตูน CPU และ RAM ที่มี OS เป็นผู้จัดการ">
+  <rect x="60" y="50" width="130" height="130" rx="22" fill="#2563EB"/>${pins(78,38,true)}${pins(78,178,true)}${pins(48,68,false)}${pins(190,68,false)}
+  <rect x="82" y="72" width="86" height="86" rx="14" fill="#38BDF8"/><circle cx="108" cy="108" r="6" fill="#1E2A4A"/><circle cx="142" cy="108" r="6" fill="#1E2A4A"/><path d="M110 132q15 12 30 0" stroke="#1E2A4A" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="125" y="212" text-anchor="middle" font-family="Prompt,Sarabun,sans-serif" font-weight="700" fill="#2563EB" font-size="18">CPU คิดคำนวณ</text>
+  <rect x="400" y="70" width="190" height="90" rx="12" fill="#8B5CF6"/>
+  ${[0,1,2,3].map(k=>`<rect x="${414+k*43}" y="82" width="34" height="40" rx="6" fill="${['#FACC15','#38BDF8','#F472B6','#fff'][k]}"/>`).join('')}
+  <rect x="414" y="132" width="162" height="8" rx="4" fill="#fff" opacity=".5"/>
+  <text x="495" y="212" text-anchor="middle" font-family="Prompt,Sarabun,sans-serif" font-weight="700" fill="#8B5CF6" font-size="18">RAM โต๊ะทำงานชั่วคราว</text>
+  <path d="M215 115h160" stroke="#FACC15" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1s" repeatCount="indefinite"/></path>
+  <path d="M365 100l16 15-16 15z" fill="#FACC15"/>
+  <g transform="translate(262,40) scale(.38)"><rect x="38" y="42" width="124" height="100" rx="34" fill="#38BDF8"/><rect x="50" y="54" width="100" height="76" rx="26" fill="#fff"/><circle cx="78" cy="88" r="11" fill="#1E2A4A"/><circle cx="122" cy="88" r="11" fill="#1E2A4A"/><path d="M78 112q22 22 44 0" fill="none" stroke="#1E2A4A" stroke-width="5" stroke-linecap="round"/></g>
+  <text x="295" y="150" text-anchor="middle" font-family="Prompt,Sarabun,sans-serif" font-size="15" font-weight="700" fill="#1E2A4A">OS จัดคิวให้</text>
+ </svg>`;}
 function bubbleTip(txt,mood){return `<div class="tip">${robot(64,mood)}<div><b>บิตตี้บอกว่า:</b> ${txt}</div></div>`}
 const mini=(em,h,p,c)=>`<div class="mini" ${c?`style="background:${c}"`:''}><div class="em">${em}</div><h4>${h}</h4><p>${p}</p></div>`;
 
@@ -327,6 +368,8 @@ const LESSONS=[
    <div class="hl" style="background:var(--blue);color:#fff">🤖 ระบบปฏิบัติการ (อยู่ตรงกลาง)</div><div class="arr">⬍</div>
    <div style="background:#C7F0D8">🖥️ ฮาร์ดแวร์ (CPU, RAM, ดิสก์, อุปกรณ์)</div>
   </div></div>
+
+ <div class="block"><h3>ภาพจำลอง CPU กับ RAM</h3><div class="fig">${cpuRam()}</div></div>
  <div class="block"><h3>5 หน้าที่หลัก — กดดูทีละหน้าที่</h3>
   <div class="tabs" role="tablist" id="fnTabs"></div>
   <div class="panel" id="fnPanel" aria-live="polite"></div></div>
@@ -488,20 +531,39 @@ function refresh(){
 }
 
 /* ---------- plan cards ---------- */
-$('#heroArt').innerHTML=robot(260);
+function heroScene(){
+  const fl=(t,l,tp,w,bg,c,d)=>`<div class="fl" style="left:${l}%;top:${tp}%;width:${w}%;aspect-ratio:1;background:${bg};color:${c};font-size:clamp(18px,3.4vw,34px);animation-delay:${d}s">${t}</div>`;
+  return `<svg class="bg" viewBox="0 0 430 410" aria-hidden="true">
+   <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
+   <circle cx="215" cy="215" r="185" fill="url(#g1)"/><circle cx="215" cy="215" r="150" fill="#fff" opacity=".28"/>
+   <g fill="#FACC15"><path d="M60 60l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"/><path d="M370 330l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></g>
+   <rect x="40" y="250" width="120" height="84" rx="12" fill="#1E2A4A"/><rect x="48" y="258" width="104" height="62" rx="8" fill="#0F1B3D"/>
+   <text x="100" y="296" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#38BDF8">1010</text>
+   <rect x="86" y="334" width="28" height="12" fill="#2563EB"/><rect x="66" y="344" width="68" height="9" rx="4" fill="#8B5CF6"/>
+  </svg>
+  ${fl('0','72','8','17','#FACC15','#3B2F00',0)}${fl('1','8','14','14','#fff','#2563EB',.8)}${fl('OS','78','46','19','#2563EB','#fff',.4)}${fl('💾','4','52','15','#fff','#8B5CF6',1.2)}
+  <div class="rb">${robot(240)}</div>`;
+}
+$('#heroArt').innerHTML=heroScene();
 $('#lessons').innerHTML=LESSONS.map((l,i)=>`<button class="lcard" data-i="${i}"><span class="no">${i+1}</span><span class="tick">เรียนแล้ว ✓</span>
-  <div class="pic" style="background:${l.c}">${l.em}</div><div class="tx"><h3>${l.t}</h3><div class="min">⏱️ ${l.min} นาที</div></div></button>`).join('');
+  <div class="pic" style="background:radial-gradient(circle at 70% 20%,#fff8,transparent 60%),${l.c}"><span class="bub">${l.em}</span></div><div class="tx"><h3>${l.t}</h3><div class="min">⏱️ ${l.min} นาที</div></div></button>`).join('');
 $$('.lcard').forEach(c=>c.onclick=()=>show(+c.dataset.i));
 $$('.poll button').forEach(b=>b.onclick=()=>{$('#pollOut').textContent='🤖 '+b.dataset.a});
 $('#startBtn').onclick=()=>{let i=[...Array(9).keys()].find(k=>!done.has(k));show(i===undefined?0:i)};
 
 /* ---------- lesson view ---------- */
 let cur=0;
+const GRAD=['#2563EB,#38BDF8','#8B5CF6,#2563EB','#0EA5E9,#8B5CF6','#2563EB,#8B5CF6','#8B5CF6,#38BDF8'];
+const SYM=['0 1 0 1','HW + SW','SYS | APP','OS','CLI · GUI','Win · Mac · Linux','Utility','Application','สรุป'];
 function show(i){
   cur=i;const l=LESSONS[i];
   $('#lesson').style.display='block';
   $('#lbody').innerHTML=`
-   <div class="lhead"><span class="num">บทที่ ${i+1}</span><h2>${l.t}</h2><span class="min">⏱️ ${l.min} นาที</span></div>
+   <div class="banner" style="background:linear-gradient(135deg,${GRAD[i%GRAD.length]})">
+     <div class="bi">${l.em}</div>
+     <div><span class="num">บทที่ ${i+1}</span><h2>${l.t}</h2><span class="min">⏱️ ${l.min} นาที</span></div>
+     <div class="bx"><span class="sym">${SYM[i]}</span>${robot(96,i===3?'think':'happy')}</div>
+   </div>
    ${bubbleTip(l.tip,i===3?'think':'happy')}
    ${l.body()}
    <div class="act" id="act"></div>
